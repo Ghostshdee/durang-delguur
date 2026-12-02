@@ -61,7 +61,7 @@ const CONFIG = {
 </script>
 <style>
 :root{color-scheme:dark;--bg:#0b0a10;--bg2:#120f1a;--card:#17131f;--line:#2a2335;--ink:#f3eee6;--muted:#a79fb2;--hot:#ff8a1f;--sun:#ffd23f;--rose:#e0245e;--ok:#3ccf7a;--no:#ff5a5a;--wait:#ffb02e;
-  --heat:linear-gradient(90deg,#4b1a7a,#c2185b 35%,#ff5722 60%,#ffb300 82%,#fff1b8);--font:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+  --heat:linear-gradient(90deg,#4b1a7a,#c2185b 35%,#ff5722 60%,#ffb300 82%,#fff1b8);--fire:linear-gradient(90deg,#ff5a1f,#ff8a1f 45%,#ffc23d);--font:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased;padding-bottom:84px}
@@ -76,7 +76,7 @@ nav{display:flex;gap:22px;margin-left:auto}
 nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
 nav a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:800}
-.btn-hot{background:var(--heat);background-size:140% 100%;color:#1a0b10;box-shadow:0 6px 30px rgba(255,120,30,.28)}
+.btn-hot{background:var(--fire);background-size:140% 100%;color:#1a0b10;box-shadow:0 6px 30px rgba(255,120,30,.28)}
 .btn-hot:hover{background-position:100% 0}
 .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn-ghost:hover{border-color:var(--hot)}
@@ -131,7 +131,7 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0;letter-spacing:-.02em
 .why div,.step{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px}
 .why h3,.step h3{margin:10px 0 6px;font-size:18px}
 .why p,.step p{margin:0;color:var(--muted);font-size:15px}
-.dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--heat);color:#1a0b10;font-weight:900}
+.dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--fire);color:#1a0b10;font-weight:900}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .visit{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
 .panel{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:26px}
