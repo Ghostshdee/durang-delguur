@@ -33,15 +33,18 @@ const CONFIG = {
     call: 'Залгаж захиалах', callShort: 'Залгах', browse: 'Бараа үзэх', askBack: 'Ирэх эсэхийг асуух',
     productsTitle: 'Бараа', onlyStock: 'Зөвхөн байгаа бараа', all: 'Бүгд', empty: 'Энэ шүүлтүүрт бараа алга.',
     askPrice: 'Үнийг утсаар лавлана', whyTitle: 'Яагаад бид', stepsTitle: 'Хэрхэн авах вэ',
+    warranty: 'Баталгаа', warrantyTitle: 'Баталгаат хугацаа',
     visitTitle: 'Дэлгүүр дээр ирж аваарай', visitNote: 'Утсаар захиалсан бараагаа тохирсон цагтаа ирж аваарай.',
     address: 'Хаяг', hours: 'Цаг', phone: 'Утас', map: 'Газрын зураг',
     demoNote: 'Жишээ хувилбар — нэр, бараа, үнэ, үлдэгдэл, хаягийг дэлгүүрийн бодит мэдээллээр солино.',
   },
+  // warranty — найзын хэлснээр (2026-12-02). Бараа бүрийн картад ба «Яагаад бид»-ийн эхэнд гарна.
   brands: [
-    { name: 'GPO', note: 'Албан ёсны борлуулагч' },
-    { name: 'Pulsar', note: 'Албан ёсны нийлүүлэлт' },
+    { name: 'GPO', note: 'Албан ёсны борлуулагч', warranty: '10 жил' },
+    { name: 'Pulsar', note: 'Албан ёсны нийлүүлэлт', warranty: '3 жил' },
   ],
-  // Google Sheet → Файл → Хуваалцах → Вэбэд нийтлэх → CSV. Багана: Брэнд, Нэр, Ангилал, Үзүүлэлт (;-аар), Үнэ, Үлдэгдэл, Зураг.
+  // Google Sheet → Файл → Хуваалцах → Вэбэд нийтлэх → CSV. Багана: Брэнд, Нэр, Ангилал, Үзүүлэлт (;-аар), Үнэ, Үлдэгдэл, Зураг,
+  // Баталгаа (хоосон бол брэндийнхийг авна).
   // Хоосон бол доорх жагсаалтыг харуулна.
   sheetCsvUrl: '',
   // ЖИШЭЭ — бодит бараа, үнэ, үлдэгдлийг найз Google Sheet-д бөглөнө. Үнийг зохиохгүй: хоосон бол «утсаар лавлана».
@@ -151,6 +154,9 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0;letter-spacing:-.02em
 .card h3{margin:0;font-size:20px;line-height:1.2}
 .specs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .specs li{font-size:13px;color:var(--muted);background:#211a35;border-radius:8px;padding:4px 9px}
+.wty{display:flex;align-items:center;gap:7px;margin:0;color:var(--muted);font-size:14px;font-weight:600}
+.wty svg{width:16px;height:16px;flex:none;color:var(--sun)}
+.wty b{color:var(--sun);font-weight:800}
 .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
 .price{font-weight:900;font-size:20px}
 .price.ask{font-size:14px;font-weight:700;color:var(--muted)}
@@ -164,11 +170,19 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0;letter-spacing:-.02em
 .card .btn{width:100%}
 .empty{color:var(--muted);text-align:center;padding:40px 0;grid-column:1/-1}
 .why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.why div,.step{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px;transition:border-color .3s,transform .3s var(--ease)}
-.why div:hover,.step:hover{border-color:#4a3a66;transform:translateY(-3px)}
+.why>div,.step{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px;transition:border-color .3s,transform .3s var(--ease)}
+.why>div:hover,.step:hover{border-color:#4a3a66;transform:translateY(-3px)}
 .why h3,.step h3{margin:10px 0 6px;font-size:18px}
 .why p,.step p{margin:0;color:var(--muted);font-size:15px}
 .dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--fire);color:#1c0d08;font-weight:900}
+.dot svg{width:20px;height:20px}
+/* Баталгааны өргөн самбар — «Яагаад бид»-ийн бүх баганыг эзэлнэ */
+.why>.wide{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;border-color:rgba(255,201,71,.32);background:radial-gradient(520px 180px at 0 0,rgba(255,138,61,.13),transparent 70%),var(--bg2)}
+.why .wide h3{margin:0;font-size:20px}
+.wty-list{display:flex;flex-wrap:wrap;gap:8px 36px;margin:0 0 0 auto}
+.wty-list div{display:flex;flex-direction:column-reverse}
+.wty-list dt{color:var(--muted);font-size:14px;font-weight:800;letter-spacing:.06em}
+.wty-list dd{margin:0;font-size:32px;line-height:1.1;font-weight:900;background:var(--heat);-webkit-background-clip:text;background-clip:text;color:transparent}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .visit{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
 .panel{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:26px}
@@ -186,7 +200,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .reveal.in{opacity:1;transform:none}
 @media (min-width:900px){.callbar{display:none}body{padding-bottom:0}}
 @media (max-width:899px){.hero-grid{grid-template-columns:1fr}.scope{max-width:340px;order:-1;margin-bottom:-6px}.grid{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:repeat(2,1fr)}.visit{grid-template-columns:1fr}nav{display:none}.bar .btn{margin-left:auto}}
-@media (max-width:599px){.wrap{padding:0 16px}.hero{padding:28px 0 24px}.grid,.steps{grid-template-columns:1fr}.why{grid-template-columns:1fr}.lead{font-size:17px}section{padding:48px 0}.bar .btn span.num{display:none}}
+@media (max-width:599px){.wrap{padding:0 16px}.hero{padding:28px 0 24px}.grid,.steps{grid-template-columns:1fr}.why{grid-template-columns:1fr}.wty-list{margin-left:0;flex-basis:100%}.lead{font-size:17px}section{padding:48px 0}.bar .btn span.num{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -303,6 +317,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <symbol id="i-riflescope" viewBox="0 0 240 120"><g fill="#1c1530" stroke="url(#gLine)" stroke-width="3.5" stroke-linejoin="round"><path d="M14 36 L58 48 L180 50 L210 42 L228 42 L228 78 L210 78 L180 70 L58 72 L14 84 Z"/><rect x="104" y="26" width="26" height="22" rx="4"/><rect x="112" y="72" width="12" height="12" rx="3"/><path d="M14 36 V84" stroke-width="5"/></g><path d="M60 60 H176" stroke="#ffc947" stroke-width="1.5" opacity=".5"/></symbol>
   <symbol id="i-monocular" viewBox="0 0 240 120"><g fill="#1c1530" stroke="url(#gLine)" stroke-width="3.5" stroke-linejoin="round"><rect x="52" y="34" width="124" height="54" rx="16"/><circle cx="50" cy="61" r="30"/><circle cx="50" cy="61" r="18" fill="#2a1650"/><path d="M176 46 H206 Q218 46 218 58 V64 Q218 76 206 76 H176"/><rect x="96" y="24" width="14" height="10" rx="3"/><rect x="118" y="24" width="14" height="10" rx="3"/></g></symbol>
   <symbol id="i-binocular" viewBox="0 0 240 120"><g fill="#1c1530" stroke="url(#gLine)" stroke-width="3.5" stroke-linejoin="round"><rect x="40" y="26" width="64" height="74" rx="18"/><rect x="136" y="26" width="64" height="74" rx="18"/><rect x="104" y="44" width="32" height="22" rx="6"/><circle cx="72" cy="78" r="15" fill="#2a1650"/><circle cx="168" cy="78" r="15" fill="#2a1650"/><rect x="112" y="30" width="16" height="12" rx="3"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10v-6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></g></symbol>
   <symbol id="i-spotting" viewBox="0 0 240 120"><g fill="#1c1530" stroke="url(#gLine)" stroke-width="3.5" stroke-linejoin="round"><path d="M20 36 L60 44 L170 46 L170 74 L60 76 L20 84 Z"/><path d="M170 50 L196 34 L212 46 L184 66 Z"/><path d="M110 76 L96 112 M120 76 L120 114 M130 76 L144 112" fill="none"/></g></symbol>
 </svg>
 
@@ -330,7 +345,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   set('phoneTop', phone); set('phoneBar', '· ' + phone); set('phoneInfo', phone);
   set('addr', C.shop.address); set('hours', C.shop.hours); set('delivery', C.delivery);
   if (C.shop.mapUrl) $('mapBtn').href = C.shop.mapUrl; else { $('mapBtn').removeAttribute('href'); $('mapBtn').setAttribute('aria-disabled', 'true'); $('mapBtn').style.opacity = .45; }
-  $('why').innerHTML = C.why.map((w, i) => `<div class="reveal" style="--d:${i * 90}ms"><span class="dot">${i + 1}</span><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p></div>`).join('');
+  // Баталгаа (брэнд бүрийн warranty-аас) — «Яагаад бид»-ийн эхэнд өргөн самбар
+  const wtyBrands = C.brands.filter(b => b.warranty);
+  const shield = '<svg aria-hidden="true"><use href="#i-shield"/></svg>';
+  $('why').innerHTML = (wtyBrands.length ? `<div class="wide reveal"><span class="dot">${shield}</span><h3>${esc(U.warrantyTitle)}</h3>`
+      + `<dl class="wty-list">${wtyBrands.map(b => `<div><dt>${esc(b.name)}</dt><dd>${esc(b.warranty)}</dd></div>`).join('')}</dl></div>` : '')
+    + C.why.map((w, i) => `<div class="reveal" style="--d:${i * 90}ms"><span class="dot">${i + 1}</span><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p></div>`).join('');
   $('steps').innerHTML = C.steps.map((s, i) => `<div class="step reveal" style="--d:${i * 90}ms"><span class="dot">${i + 1}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('');
   set('foot', '© ' + new Date().getFullYear() + ' ' + C.shop.name + ' · ' + C.delivery);
   set('footPhone', U.phone + ': ' + phone + (C.shop.email ? ' · ' + C.shop.email : ''));
@@ -368,7 +388,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     if (cell || row.length) { row.push(cell); rows.push(row); }
     return rows;
   }
-  const HEAD = { 'брэнд': 'brand', 'нэр': 'name', 'ангилал': 'category', 'үзүүлэлт': 'specs', 'үнэ': 'price', 'үлдэгдэл': 'stock', 'зураг': 'image', 'дүрс': 'icon' };
+  const HEAD = { 'брэнд': 'brand', 'нэр': 'name', 'ангилал': 'category', 'үзүүлэлт': 'specs', 'үнэ': 'price', 'үлдэгдэл': 'stock', 'зураг': 'image', 'дүрс': 'icon', 'баталгаа': 'warranty' };
   const iconFor = cat => /монокуляр/i.test(cat) ? 'monocular' : /бинокль/i.test(cat) ? 'binocular' : /ажиглалт/i.test(cat) ? 'spotting' : 'riflescope';
   async function loadProducts() {
     if (!C.sheetCsvUrl) return C.products;
@@ -384,6 +404,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
   // ---- Каталог ----
   const priceText = p => /\d/.test(p.price) ? Number(String(p.price).replace(/[^\d]/g, '')).toLocaleString('en-US') + '₮' : '';
+  // Баталгаа: Sheet-ийн «Баталгаа» нүд, хоосон бол брэндийнх
+  const warrantyOf = p => String(p.warranty || '').trim()
+    || (C.brands.find(b => b.name.toLowerCase() === String(p.brand || '').trim().toLowerCase()) || {}).warranty || '';
   function stockInfo(s) {
     const t = String(s ?? '').trim();
     if (/^\d+$/.test(t)) return +t > 0 ? { cls: 'ok', text: 'Байгаа · ' + t + ' ш', has: true } : { cls: 'no', text: 'Дууссан', has: false };
@@ -402,12 +425,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     const list = ALL.filter(p => (brand === U.all || p.brand === brand) && (cat === U.all || p.category === cat) && (!only || stockInfo(p.stock).has));
     $('count').textContent = list.length + ' бараа';
     $('grid').innerHTML = list.length ? list.map((p, i) => {
-      const st = stockInfo(p.stock), price = priceText(p);
+      const st = stockInfo(p.stock), price = priceText(p), wty = warrantyOf(p);
       const art = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.brand + ' ' + p.name)}" loading="lazy">` : `<svg aria-hidden="true"><use href="#i-${esc(p.icon || iconFor(p.category))}"/></svg>`;
       return `<article class="card reveal${st.cls === 'no' ? ' out' : ''}" style="--d:${(i % 3) * 80}ms">
         <div class="art">${art}<span class="tag">${esc(p.brand)}</span></div>
         <div class="body"><p class="cat">${esc(p.category)}</p><h3>${esc(p.name)}</h3>
           <ul class="specs">${p.specs.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+          ${wty ? `<p class="wty">${shield}${esc(U.warranty)} <b>${esc(wty)}</b></p>` : ''}
           <div class="meta"><span class="price${price ? '' : ' ask'}">${price || esc(U.askPrice)}</span><span class="stock ${st.cls}">${st.text}</span></div>
           <a class="btn ${st.cls === 'no' ? 'btn-ghost' : 'btn-hot'}" href="${tel}"><span aria-hidden="true">📞</span>${esc(st.cls === 'no' ? U.askBack : U.call)}</a></div>
       </article>`;
