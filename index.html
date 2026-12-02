@@ -34,6 +34,7 @@ const CONFIG = {
     productsTitle: 'Бараа', onlyStock: 'Зөвхөн байгаа бараа', all: 'Бүгд', empty: 'Энэ шүүлтүүрт бараа алга.',
     askPrice: 'Үнийг утсаар лавлана', whyTitle: 'Яагаад бид', stepsTitle: 'Хэрхэн авах вэ',
     warranty: 'Баталгаа', warrantyTitle: 'Баталгаат хугацаа',
+    more: 'Дэлгэрэнгүй үзүүлэлт', specSource: 'Үзүүлэлтийг үйлдвэрлэгчийн албан ёсны сайтаас авав.',
     visitTitle: 'Дэлгүүр дээр ирж аваарай', visitNote: 'Утсаар захиалсан бараагаа тохирсон цагтаа ирж аваарай.',
     address: 'Хаяг', hours: 'Цаг', phone: 'Утас', map: 'Газрын зураг',
     demoNote: 'Жишээ хувилбар — нэр, бараа, үнэ, үлдэгдэл, хаягийг дэлгүүрийн бодит мэдээллээр солино.',
@@ -44,17 +45,37 @@ const CONFIG = {
     { name: 'Pulsar', note: 'Албан ёсны нийлүүлэлт', warranty: '3 жил' },
   ],
   // Google Sheet → Файл → Хуваалцах → Вэбэд нийтлэх → CSV. Багана: Брэнд, Нэр, Ангилал, Үзүүлэлт (;-аар), Үнэ, Үлдэгдэл, Зураг,
-  // Баталгаа (хоосон бол брэндийнхийг авна).
+  // Баталгаа (хоосон бол брэндийнхийг авна), Дэлгэрэнгүй («Мэдрэгч: 640×480; Жин: 1.05 кг» — цэг таслалаар тусгаарлана).
   // Хоосон бол доорх жагсаалтыг харуулна.
   sheetCsvUrl: '',
-  // ЖИШЭЭ — бодит бараа, үнэ, үлдэгдлийг найз Google Sheet-д бөглөнө. Үнийг зохиохгүй: хоосон бол «утсаар лавлана».
+  // Бодит загвар, зураг, үзүүлэлт — үйлдвэрлэгчийн албан ёсны сайтаас (2026-12-02): GPO — gp-optics.com, Pulsar — pulsarvision.com.
+  // Үнэ, үлдэгдэл ЖИШЭЭ — бодитыг найз Google Sheet-д бөглөнө. Үнийг зохиохгүй: хоосон бол «утсаар лавлана».
+  // details — «Дэлгэрэнгүй үзүүлэлт»-д гарна ([нэр, утга]).
   products: [
-    { brand: 'Pulsar', name: 'Thermion 2 LRF XP50 Pro', category: 'Тепловизор буун дуран', icon: 'riflescope', specs: ['50 мм объектив', 'Лазер зай хэмжигчтэй'], price: '', stock: '2' },
-    { brand: 'Pulsar', name: 'Axion 2 LRF XG35', category: 'Тепловизор монокуляр', icon: 'monocular', specs: ['35 мм объектив', 'Лазер зай хэмжигчтэй'], price: '', stock: 'захиалгаар' },
-    { brand: 'Pulsar', name: 'Merger LRF XT50', category: 'Тепловизор бинокль', icon: 'binocular', specs: ['50 мм объектив', 'Лазер зай хэмжигчтэй'], price: '', stock: '1' },
-    { brand: 'GPO', name: 'CENTURI 4-16x44i FFP', category: 'Буун дуран', icon: 'riflescope', specs: ['4–16× томруулалт', '44 мм объектив', 'Эхний фокусын хавтгай (FFP)'], price: '', stock: '3' },
-    { brand: 'GPO', name: 'PASSION ED 10x42', category: 'Бинокль', icon: 'binocular', specs: ['10× томруулалт', '42 мм объектив', 'ED шил'], price: '', stock: '0' },
-    { brand: 'GPO', name: 'PASSION APO 16-48x65', category: 'Ажиглалтын дуран', icon: 'spotting', specs: ['16–48× томруулалт', '65 мм объектив'], price: '', stock: '1' },
+    { brand: 'Pulsar', name: 'Thermion 2 LRF XP50 Pro', category: 'Тепловизор буун дуран', image: 'img/pulsar-thermion-2-lrf-xp50-pro.webp',
+      specs: ['640×480 мэдрэгч', '2–16× томруулалт', 'Зай хэмжигч 800 м'], price: '', stock: '2',
+      details: [['Мэдрэгч', '640×480, 17 мкм'], ['Дулааны мэдрэмж (NETD)', '< 25 мК'], ['Объектив', 'F50/1.0'], ['Томруулалт', '2–16×'], ['Илрүүлэх зай', '1800 м'],
+        ['Лазер зай хэмжигч', '800 м хүртэл'], ['Дэлгэц', 'AMOLED HD, 1024×768'], ['Ажиллах хугацаа', '8.5 цаг'], ['Усны хамгаалалтын зэрэг', 'IPX7'], ['Жин', '1.05 кг']] },
+    { brand: 'Pulsar', name: 'Telos LRF XT50', category: 'Тепловизор монокуляр', image: 'img/pulsar-telos-lrf-xt50.webp',
+      specs: ['1280×1024 мэдрэгч', '2–16× томруулалт', 'Зай хэмжигч 1200 м'], price: '', stock: 'захиалгаар',
+      details: [['Мэдрэгч', '1280×1024, 12 мкм'], ['Дулааны мэдрэмж (NETD)', '< 40 мК'], ['Объектив', 'F50/1.0'], ['Томруулалт', '2–16× (Zoom Boost-оор 24×)'], ['Илрүүлэх зай', '2300 м'],
+        ['Лазер зай хэмжигч', '1200 м хүртэл'], ['Дэлгэц', 'AMOLED HD, 1920×1080'], ['Ажиллах хугацаа', '8 цаг'], ['Усны хамгаалалтын зэрэг', 'IPX7'], ['Жин', '0.73 кг']] },
+    { brand: 'Pulsar', name: 'Merger LRF XT50', category: 'Тепловизор бинокль', image: 'img/pulsar-merger-lrf-xt50.webp',
+      specs: ['1280×1024 мэдрэгч', '2–16× томруулалт', 'Зай хэмжигч 1500 м'], price: '', stock: '1',
+      details: [['Мэдрэгч', '1280×1024, 12 мкм'], ['Дулааны мэдрэмж (NETD)', '< 40 мК'], ['Объектив', 'F50/1.0'], ['Томруулалт', '2–16×'], ['Илрүүлэх зай', '2300 м'],
+        ['Лазер зай хэмжигч', '1500 м хүртэл'], ['Дэлгэц', 'AMOLED HD, 1280×960'], ['Ажиллах хугацаа', '6 цаг'], ['Усны хамгаалалтын зэрэг', 'IPX7'], ['Жин', '0.95 кг (батарейтай)']] },
+    { brand: 'GPO', name: 'SPECTRA 8x 1.6-13x44i', category: 'Буун дуран', image: 'img/gpo-spectra-8x-1-6-13x44i.webp',
+      specs: ['1.6–13× томруулалт', '44 мм объектив', 'Гэрэлтүүлэгтэй тор'], price: '', stock: '3',
+      details: [['Томруулалт', '1.6–13×'], ['Объектив', '44 мм'], ['Харах талбай', '100 м-т 25.6–3.2 м'], ['Нүдний зай', '95 мм'], ['Нэг товшилтын шилжилт', '1 см / 100 м'],
+        ['Тохируулгын хүрээ', '320 см / 100 м'], ['Параллакс', '10 м–∞'], ['Тор', 'G4i Fiber, гэрэлтүүлэгтэй; томруулахад хэмжээ нь өөрчлөгддөггүй (2-р фокусын хавтгай)'], ['Гол хоолойн голч', '30 мм'], ['Жин', '685 г']] },
+    { brand: 'GPO', name: 'PASSION ED 10x42', category: 'Бинокль', image: 'img/gpo-passion-ed-10x42.webp',
+      specs: ['10× томруулалт', '42 мм объектив', 'Жин 725 г'], price: '', stock: '0',
+      details: [['Томруулалт', '10×'], ['Объектив', '42 мм'], ['Харах талбай', '1000 м-т 114 м'], ['Хамгийн ойрын фокусын зай', '2 м'], ['Нүдний зай', '16 мм'],
+        ['Гэрэл нэвтрүүлэх чадвар', '90%'], ['Призм', 'Schmidt-Pechan'], ['Их бие', 'Магнийн хайлш, азотоор дүүргэсэн'], ['Хэмжээ', '138 × 127 × 55 мм'], ['Жин', '725 г']] },
+    { brand: 'GPO', name: 'PASSION 16-48x65 APO', category: 'Ажиглалтын дуран', image: 'img/gpo-passion-16-48x65-apo.webp',
+      specs: ['16–48× томруулалт', '65 мм объектив', 'ED шил'], price: '', stock: '1',
+      details: [['Томруулалт', '16–48×'], ['Объектив', '65 мм'], ['Харах талбай', '1000 м-т 46–24.5 м'], ['Нүдний зай', '20.5–18.5 мм'], ['Хамгийн ойрын фокусын зай', '4 м'],
+        ['Шил', 'ED, 7 линзтэй окуляр'], ['Усны хамгаалалтын зэрэг', 'IPX5, азотоор дүүргэсэн'], ['Их бие', 'Магнийн хайлш'], ['Урт', '315 мм'], ['Жин', '1301 г']] },
   ],
   why: [
     { title: 'GPO-ийн албан ёсны борлуулагч', text: 'Германы GPO брэндийн буун дуран, дурангуудыг албан ёсны эрхтэйгээр зардаг.' },
@@ -147,7 +168,21 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0;letter-spacing:-.02em
 .art{position:relative;aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 100%,#2c1650,#160f26 60%,#100b1b)}
 .art svg{width:78%;height:78%;transition:transform .35s var(--ease)}
 .card:hover .art svg{transform:translate(var(--px),var(--py)) scale(1.05)}
-.art img{width:100%;height:100%;object-fit:contain;padding:12px}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px} /* absolute — өндөр зураг 16:10 хайрцгийг сунгахгүй */
+/* Бодит зураг (тунгалаг дэвсгэртэй): хар бараа харанхуйд уусахгүйн тулд ард нь зөөлөн гэрэл, доор нь сүүдэр */
+.art.photo{background:radial-gradient(56% 60% at 50% 50%,rgba(255,228,200,.34),rgba(255,138,61,.10) 52%,transparent 74%),radial-gradient(120% 90% at 50% 100%,#2c1650,#160f26 60%,#100b1b)}
+.art.photo img{padding:34px 20px 14px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.55));transition:transform .35s var(--ease)}
+.card:hover .art.photo img{transform:translate(var(--px),var(--py)) scale(1.04)}
+/* «Дэлгэрэнгүй үзүүлэлт» — <details>, JS-гүй */
+.more{border-top:1px dashed var(--line);padding-top:4px}
+.more summary{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;list-style:none;color:var(--hot);font-size:14px;font-weight:800}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.more[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.more dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:4px 0 0;font-size:14px}
+.more dt{color:var(--muted)}
+.more dd{margin:0;font-weight:600}
+.more .src{margin:10px 0 2px;color:var(--muted);font-size:12px}
 .tag{position:absolute;top:12px;left:12px;font-size:12px;font-weight:900;letter-spacing:.12em;padding:5px 10px;border-radius:8px;background:rgba(0,0,0,.4);border:1px solid var(--line)}
 .body{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px;flex:1}
 .cat{color:var(--hot);font-size:13px;font-weight:800;letter-spacing:.04em;margin:0}
@@ -388,7 +423,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     if (cell || row.length) { row.push(cell); rows.push(row); }
     return rows;
   }
-  const HEAD = { 'брэнд': 'brand', 'нэр': 'name', 'ангилал': 'category', 'үзүүлэлт': 'specs', 'үнэ': 'price', 'үлдэгдэл': 'stock', 'зураг': 'image', 'дүрс': 'icon', 'баталгаа': 'warranty' };
+  const HEAD = { 'брэнд': 'brand', 'нэр': 'name', 'ангилал': 'category', 'үзүүлэлт': 'specs', 'үнэ': 'price', 'үлдэгдэл': 'stock', 'зураг': 'image', 'дүрс': 'icon', 'баталгаа': 'warranty', 'дэлгэрэнгүй': 'details' };
+  // «Мэдрэгч: 640×480; Жин: 1.05 кг» → [['Мэдрэгч', '640×480'], ['Жин', '1.05 кг']]
+  const parseDetails = s => String(s || '').split(';').map(x => { const i = x.indexOf(':'); return i > 0 ? [x.slice(0, i).trim(), x.slice(i + 1).trim()] : null; }).filter(x => x && x[0] && x[1]);
   const iconFor = cat => /монокуляр/i.test(cat) ? 'monocular' : /бинокль/i.test(cat) ? 'binocular' : /ажиглалт/i.test(cat) ? 'spotting' : 'riflescope';
   async function loadProducts() {
     if (!C.sheetCsvUrl) return C.products;
@@ -398,7 +435,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       const rows = parseCsv(await res.text());
       const keys = rows.shift().map(h => HEAD[h.trim().toLowerCase()] || h.trim().toLowerCase());
       return rows.map(r => Object.fromEntries(keys.map((k, i) => [k, (r[i] || '').trim()]))).filter(p => p.name)
-        .map(p => ({ ...p, specs: (p.specs || '').split(';').map(s => s.trim()).filter(Boolean), icon: p.icon || iconFor(p.category) }));
+        .map(p => ({ ...p, specs: (p.specs || '').split(';').map(s => s.trim()).filter(Boolean), details: parseDetails(p.details), icon: p.icon || iconFor(p.category) }));
     } catch (e) { console.warn('Хүснэгт уншигдсангүй, жишээ жагсаалтыг харууллаа', e); return C.products; }
   }
 
@@ -426,12 +463,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     $('count').textContent = list.length + ' бараа';
     $('grid').innerHTML = list.length ? list.map((p, i) => {
       const st = stockInfo(p.stock), price = priceText(p), wty = warrantyOf(p);
-      const art = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.brand + ' ' + p.name)}" loading="lazy">` : `<svg aria-hidden="true"><use href="#i-${esc(p.icon || iconFor(p.category))}"/></svg>`;
+      const art = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.brand + ' ' + p.name)}" loading="lazy" decoding="async">` : `<svg aria-hidden="true"><use href="#i-${esc(p.icon || iconFor(p.category))}"/></svg>`;
+      const det = Array.isArray(p.details) ? p.details : [];
+      const more = det.length ? `<details class="more"><summary>${esc(U.more)}</summary><dl>${det.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="src">${esc(U.specSource)}</p></details>` : '';
       return `<article class="card reveal${st.cls === 'no' ? ' out' : ''}" style="--d:${(i % 3) * 80}ms">
-        <div class="art">${art}<span class="tag">${esc(p.brand)}</span></div>
+        <div class="art${p.image ? ' photo' : ''}">${art}<span class="tag">${esc(p.brand)}</span></div>
         <div class="body"><p class="cat">${esc(p.category)}</p><h3>${esc(p.name)}</h3>
           <ul class="specs">${p.specs.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
           ${wty ? `<p class="wty">${shield}${esc(U.warranty)} <b>${esc(wty)}</b></p>` : ''}
+          ${more}
           <div class="meta"><span class="price${price ? '' : ' ask'}">${price || esc(U.askPrice)}</span><span class="stock ${st.cls}">${st.text}</span></div>
           <a class="btn ${st.cls === 'no' ? 'btn-ghost' : 'btn-hot'}" href="${tel}"><span aria-hidden="true">📞</span>${esc(st.cls === 'no' ? U.askBack : U.call)}</a></div>
       </article>`;
