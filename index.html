@@ -146,9 +146,10 @@ h1 .glow{background:var(--heat-ink);background-size:200% 100%;-webkit-background
 .scan{animation:scan 5.5s linear infinite}
 @keyframes scan{0%{transform:translateY(0)}70%,100%{transform:translateY(520px)}}
 .brands{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.brand-chip{display:flex;align-items:baseline;gap:10px;padding:10px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.brand-chip{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .brand-chip b{font-size:18px;letter-spacing:.06em}
 .brand-chip span{color:var(--muted);font-size:14px}
+.brand-chip em{font-style:normal;font-size:14px;font-weight:800;color:var(--sun-ink)} /* баталгааг эхний дэлгэцэд — итгэлийн дохио */
 section{padding:64px 0}
 section[id]{scroll-margin-top:72px} /* цэсний холбоосоор очиход гарчиг тогтмол толгойн доор нуугдахгүй */
 .sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
@@ -187,19 +188,19 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0;letter-spacing:-.02em
 .more dt{color:var(--muted)}
 .more dd{margin:0;font-weight:600}
 .more .src{margin:10px 0 2px;color:var(--muted);font-size:12px}
-.tag{position:absolute;top:12px;left:12px;font-size:12px;font-weight:900;letter-spacing:.12em;padding:5px 10px;border-radius:8px;background:#1a242c;color:#fff;border:1px solid #1a242c}
+.tag{position:absolute;top:12px;left:12px;font-size:13px;font-weight:900;letter-spacing:.06em;padding:5px 10px;border-radius:8px;background:#1a242c;color:#fff;border:1px solid #1a242c}
 .body{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px;flex:1}
-.cat{color:var(--hot-ink);font-size:13px;font-weight:800;letter-spacing:.04em;margin:0}
+.cat{color:var(--hot-ink);font-size:14px;font-weight:800;letter-spacing:.04em;margin:0}
 .card h3{margin:0;font-size:20px;line-height:1.2}
 .specs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.specs li{font-size:13px;color:#3e4a54;background:var(--bg2);border-radius:8px;padding:4px 9px}
+.specs li{font-size:14px;color:#3e4a54;background:var(--bg2);border-radius:8px;padding:4px 9px}
 .wty{display:flex;align-items:center;gap:7px;margin:0;color:var(--muted);font-size:14px;font-weight:600}
 .wty svg{width:16px;height:16px;flex:none;color:var(--sun-ink)}
 .wty b{color:var(--sun-ink);font-weight:800}
 .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
 .price{font-weight:900;font-size:20px}
 .price.ask{font-size:14px;font-weight:700;color:var(--muted)}
-.stock{flex:none;font-size:13px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.stock{flex:none;font-size:14px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap}
 .stock.ok{color:var(--ok);background:rgba(15,123,85,.09)}
 .stock.no{color:var(--no);background:rgba(197,48,48,.08)}
 .stock.wait{color:var(--wait);background:rgba(180,83,9,.08)}
@@ -212,7 +213,8 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0;letter-spacing:-.02em
 .why>div,.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;transition:border-color .3s,transform .3s var(--ease)}
 .why>div:hover,.step:hover{border-color:#b9c5cd;transform:translateY(-3px)}
 .why h3,.step h3{margin:10px 0 6px;font-size:18px}
-.why p,.step p{margin:0;color:var(--muted);font-size:15px}
+.why>div:not(.wide) h3{margin-top:0} /* «Яагаад бид»-д дугааргүй — дараалал биш */
+.why p,.step p{margin:0;color:var(--muted);font-size:16px}
 .dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--fire);color:#fff;font-weight:900}
 .dot svg{width:20px;height:20px}
 /* Баталгааны өргөн самбар — «Яагаад бид»-ийн бүх баганыг эзэлнэ */
@@ -379,7 +381,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   set('callHeroText', U.call); set('browse', U.browse); set('productsTitle', U.productsTitle); set('onlyStockText', U.onlyStock);
   set('whyTitle', U.whyTitle); set('stepsTitle', U.stepsTitle); set('visitTitle', U.visitTitle); set('visitNote', U.visitNote);
   set('lAddr', U.address); set('lHours', U.hours); set('lPhone', U.phone); set('callVisitText', U.callShort); set('callBarText', U.callShort); set('mapBtn', U.map);
-  $('brands').innerHTML = C.brands.map(b => `<div class="brand-chip"><b>${esc(b.name)}</b><span>${esc(b.note)}</span></div>`).join('');
+  $('brands').innerHTML = C.brands.map(b => `<div class="brand-chip"><b>${esc(b.name)}</b><span>${esc(b.note)}</span>${b.warranty ? `<em>${esc(U.warranty)} ${esc(b.warranty)}</em>` : ''}</div>`).join('');
   for (const id of ['callTop', 'callHero', 'callVisit', 'callBar']) $(id).href = tel;
   set('phoneTop', phone); set('phoneBar', '· ' + phone); set('phoneInfo', phone);
   set('addr', C.shop.address); set('hours', C.shop.hours); set('delivery', C.delivery);
@@ -389,7 +391,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   const shield = '<svg aria-hidden="true"><use href="#i-shield"/></svg>';
   $('why').innerHTML = (wtyBrands.length ? `<div class="wide reveal"><span class="dot">${shield}</span><h3>${esc(U.warrantyTitle)}</h3>`
       + `<dl class="wty-list">${wtyBrands.map(b => `<div><dt>${esc(b.name)}</dt><dd>${esc(b.warranty)}</dd></div>`).join('')}</dl></div>` : '')
-    + C.why.map((w, i) => `<div class="reveal" style="--d:${i * 90}ms"><span class="dot">${i + 1}</span><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p></div>`).join('');
+    + C.why.map((w, i) => `<div class="reveal" style="--d:${i * 90}ms"><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p></div>`).join('');
   $('steps').innerHTML = C.steps.map((s, i) => `<div class="step reveal" style="--d:${i * 90}ms"><span class="dot">${i + 1}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('');
   set('foot', '© ' + new Date().getFullYear() + ' ' + C.shop.name + ' · ' + C.delivery);
   set('footPhone', U.phone + ': ' + phone + (C.shop.email ? ' · ' + C.shop.email : ''));
