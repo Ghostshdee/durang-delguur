@@ -39,6 +39,7 @@ const CONFIG = {
     more: 'Дэлгэрэнгүй үзүүлэлт', specSource: 'Үзүүлэлтийг үйлдвэрлэгчийн албан ёсны сайтаас авав.',
     visitTitle: 'Дэлгүүр дээр ирж аваарай', visitNote: 'Утсаар захиалсан бараагаа тохирсон цагтаа ирж аваарай.',
     address: 'Хаяг', hours: 'Цаг', phone: 'Утас', map: 'Газрын зураг',
+    countNote: 'Хэдэн хүн үзсэнийг нэргүйгээр тоолдог — нэр, утас хадгалдаггүй.',
     demoNote: 'Жишээ хувилбар — нэр, бараа, үнэ, үлдэгдэл, хаягийг дэлгүүрийн бодит мэдээллээр солино.',
   },
   // warranty — дэлгүүрийн мэдээллээр (2026-12-02). Бараа бүрийн картад ба «Яагаад бид»-ийн эхэнд гарна.
@@ -233,6 +234,7 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0;letter-spacing:-.02em
 .note{display:flex;gap:12px;align-items:center;color:var(--sun-ink);font-weight:700;margin:0 0 8px}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+#footNote{flex-basis:100%;font-size:12px}
 .callbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(244,246,247,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 .callbar .btn{width:100%;min-height:52px;font-size:17px}
 :focus-visible{outline:3px solid var(--hot-ink);outline-offset:3px}
@@ -349,7 +351,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </section>
 </main>
 
-<footer><div class="wrap"><span id="foot"></span><span id="footPhone"></span></div></footer>
+<footer><div class="wrap"><span id="foot"></span><span id="footPhone"></span><span id="footNote"></span></div></footer>
 <div class="callbar"><a class="btn btn-hot" id="callBar"><span aria-hidden="true">📞</span><span id="callBarText"></span><span id="phoneBar"></span></a></div>
 
 <!-- Барааны дүрс (зураг ирэх хүртэл): шугаман SVG, дулааны өнгөтэй -->
@@ -395,6 +397,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   $('steps').innerHTML = C.steps.map((s, i) => `<div class="step reveal" style="--d:${i * 90}ms"><span class="dot">${i + 1}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('');
   set('foot', '© ' + new Date().getFullYear() + ' ' + C.shop.name + ' · ' + C.delivery);
   set('footPhone', U.phone + ': ' + phone + (C.shop.email ? ' · ' + C.shop.email : ''));
+  set('footNote', U.countNote);
 
   // ---- Гүйлгэхэд дараалан гарч ирэх ----
   const io = calm || !('IntersectionObserver' in window) ? null : new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
