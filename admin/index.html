@@ -24,9 +24,10 @@ a{color:var(--navy)}
 /* Дээд мөр */
 .top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:10px;min-height:60px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
-.brand img{display:block;height:40px;width:auto;mix-blend-mode:multiply}
-.brand span{padding:2px 8px;border-radius:6px;background:var(--navy);color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em}
+/* Толгойн лого — зөвхөн header дотор (брэндийн жагсаалтын li.item.brand-д нөлөөлөхгүй) */
+header .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
+header .brand img{display:block;height:40px;width:auto;mix-blend-mode:multiply}
+header .brand span{padding:2px 8px;border-radius:6px;background:var(--navy);color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em}
 .who{margin-left:auto;display:flex;align-items:center;gap:2px;min-width:0;font-size:14px;color:var(--muted)}
 #whoEmail{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:30vw;margin-right:4px}
 @media (max-width:479px){#whoEmail{display:none}}
