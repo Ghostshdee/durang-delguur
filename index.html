@@ -4,22 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Мета таг CONFIG-оос үүсдэггүй (Facebook JavaScript ажиллуулдаггүй) — нэр батлагдмагц ГАРААР засна. -->
-<title>ДУРАН — Pulsar тепловизор, GPO буун дуран</title>
+<title>Khangai Outdoor — Pulsar тепловизор, GPO буун дуран</title>
 <meta name="description" content="Pulsar тепловизор, Германы GPO буун дуран, бинокль, ажиглалтын дуран. Үлдэгдлийг сайтаас хараад утсаар захиалж, дэлгүүрээс ирж аваарай.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ДУРАН — Pulsar тепловизор, GPO буун дуран">
+<meta property="og:title" content="Khangai Outdoor — Pulsar тепловизор, GPO буун дуран">
 <meta property="og:description" content="Үлдэгдлийг сайтаас хараад утсаар захиалж, дэлгүүрээс ирж аваарай.">
-<!-- og:image — дэлгүүрийн нэр, лого батлагдсаны дараа 1200×630 зураг (assets/og.jpg) хийнэ -->
+<!-- Хуваалцах зураг (эзний лого, 1200×630). Facebook бүтэн хаяг шаарддаг — домэйн авсны дараа хаягийг солино -->
+<meta property="og:image" content="https://ghostshdee.github.io/durang-delguur/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Khangai Outdoor лого">
 <meta name="theme-color" content="#f4f6f7">
 <!-- Жишээ хувилбар хайлтад орохгүй — бодит мэдээлэл орж demo:false болоход ХАСНА -->
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23150f24' stroke='%23ff8a3d' stroke-width='3'/%3E%3Cpath d='M16 5v22M5 16h22' stroke='%23ffc947' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script>
 /* ===== Бүх агуулга энд. Агуулга солиход зөвхөн CONFIG-ийг засна. ===== */
 const CONFIG = {
   demo: true, // true үед дээд талд «Жишээ хувилбар» тууз гарна — бодит мэдээлэл орсны дараа false
   shop: {
-    name: 'ДУРАН', // ТҮР НЭР — дэлгүүрийн нэр батлагдмагц солино
+    name: 'Khangai Outdoor', // 12-10 эзний логоноос
+    logo: 'img/logo.webp', // эзний лого — хоосон бол дээд хэсэгт нэрийг бичвэрээр харуулна
     phone: '72010163',
     address: '[ХАЯГ ОРУУЛАХ]',
     hours: '[ЦАГИЙН ХУВААРЬ ОРУУЛАХ]',
@@ -114,6 +120,7 @@ header.scrolled{box-shadow:0 8px 24px rgba(26,36,44,.08)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:20px;text-decoration:none}
 .logo svg{width:30px;height:30px;transition:transform .6s var(--ease)}
 .logo:hover svg{transform:rotate(90deg)}
+.logo img{display:block;height:52px;width:auto;mix-blend-mode:multiply} /* логоны цагаан дэвсгэр толгойн өнгөнд уусна */
 nav{display:flex;gap:22px;margin-left:auto}
 nav a{position:relative;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;padding:6px 0}
 nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--heat);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
@@ -241,7 +248,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 /* Гүйлгэхэд дараалан гарч ирэх (хөдөлгөөн багасгасан бол шууд харагдана) */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease var(--d,0ms),transform .6s var(--ease) var(--d,0ms)}
 .reveal.in{opacity:1;transform:none}
-@media (min-width:900px){.callbar{display:none}body{padding-bottom:0}}
+@media (min-width:900px){.callbar{display:none}body{padding-bottom:0}.bar{height:76px}.logo img{height:62px}section[id]{scroll-margin-top:84px}}
 @media (max-width:899px){.hero-grid{grid-template-columns:1fr}.scope{max-width:340px;order:-1;margin-bottom:-6px}.grid{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:repeat(2,1fr)}.visit{grid-template-columns:1fr}nav{display:none}.bar .btn{margin-left:auto}}
 @media (max-width:599px){.wrap{padding:0 16px}.hero{padding:28px 0 24px}.grid,.steps{grid-template-columns:1fr}.why{grid-template-columns:1fr}.wty-list{margin-left:0;flex-basis:100%}.lead{font-size:17px}section{padding:48px 0}.bar .btn span.num{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
@@ -377,6 +384,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   if (C.demo) { $('demo').hidden = false; $('demo').textContent = U.demoNote; }
   const set = (id, text) => { $(id).textContent = text; };
   set('shopName', C.shop.name); set('eyebrow', C.hero.eyebrow); set('heroText', C.hero.text);
+  if (C.shop.logo) document.querySelector('.logo').innerHTML = `<img src="${esc(C.shop.logo)}" alt="${esc(C.shop.name)}" width="330" height="168">`; // эзний лого — нэр нь alt-д
   const words = C.hero.title.split(' ');
   $('heroTitle').innerHTML = esc(words.slice(0, -2).join(' ')) + ' <span class="glow">' + esc(words.slice(-2).join(' ')) + '</span>';
   set('navBaraa', U.productsTitle); set('navWhy', U.whyTitle); set('navVisit', U.address);
