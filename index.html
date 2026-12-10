@@ -16,7 +16,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Khangai Outdoor лого">
 <meta name="theme-color" content="#f4f6f7">
-<!-- Жишээ хувилбар хайлтад орохгүй — бодит мэдээлэл орж demo:false болоход ХАСНА -->
+<script>/* Өнгө — эхний зурагдалтаас өмнө (анивчихгүй): ?theme=b — урьдчилан харах, эс бөгөөс админаас сүүлд хадгалсан */
+try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('kh-theme');if(t==='b'||t==='c'){document.documentElement.dataset.theme=t;if(t==='c')document.querySelector('meta[name="theme-color"]').content='#06121d'}}catch(e){}</script>
+<!-- Хайлтад одоохондоо оруулахгүй — эзний бодит бараа, хаяг орсны дараа ХАСНА -->
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -24,13 +26,13 @@
 <script>
 /* ===== Бүх агуулга энд. Агуулга солиход зөвхөн CONFIG-ийг засна. ===== */
 const CONFIG = {
-  demo: true, // true үед дээд талд «Жишээ хувилбар» тууз гарна — бодит мэдээлэл орсны дараа false
+  demo: false, // true үед дээд талд «Жишээ хувилбар» тууз гарна (12-10 хааны хүсэлтээр авав)
   shop: {
     name: 'Khangai Outdoor', // 12-10 эзний логоноос
     logo: 'img/logo.webp', // эзний лого — хоосон бол дээд хэсэгт нэрийг бичвэрээр харуулна
     phone: '72010163',
-    address: '[ХАЯГ ОРУУЛАХ]',
-    hours: '[ЦАГИЙН ХУВААРЬ ОРУУЛАХ]',
+    address: '', // хоосон бол «Утсаар лавлана уу» — эзэн админаас оруулна
+    hours: '',
     mapUrl: '', // Google Maps-ийн холбоос — дэлгүүрээс авна
     email: '', // дэлгүүрийн имэйл (ирэхээр)
   },
@@ -46,7 +48,7 @@ const CONFIG = {
     warranty: 'Баталгаа', warrantyTitle: 'Баталгаат хугацаа',
     more: 'Дэлгэрэнгүй үзүүлэлт', specSource: 'Үзүүлэлтийг үйлдвэрлэгчийн албан ёсны сайтаас авав.',
     visitTitle: 'Дэлгүүр дээр ирж аваарай', visitNote: 'Утсаар захиалсан бараагаа тохирсон цагтаа ирж аваарай.',
-    address: 'Хаяг', hours: 'Цаг', phone: 'Утас', map: 'Газрын зураг',
+    address: 'Хаяг', hours: 'Цаг', phone: 'Утас', map: 'Газрын зураг', askInfo: 'Утсаар лавлана уу',
     countNote: 'Сайтыг хэдэн хүн үзснийг нэргүйгээр тоолдог — нэр, утас хадгалдаггүй.',
     demoNote: 'Жишээ хувилбар — нэр, бараа, үнэ, үлдэгдэл, хаягийг дэлгүүрийн бодит мэдээллээр солино.',
   },
@@ -59,32 +61,35 @@ const CONFIG = {
   // Баталгаа (хоосон бол брэндийнхийг авна), Дэлгэрэнгүй («Мэдрэгч: 640×480; Жин: 1.05 кг» — цэг таслалаар тусгаарлана).
   // Хоосон бол доорх жагсаалтыг харуулна.
   sheetCsvUrl: '',
+  // Админ (khangaioutdoor.mn/admin) — Supabase төслийн хаяг ба publishable түлхүүр (нийтэд ил, нууц биш; admin/index.html-ийн SUPA-тай ижил).
+  // Хоосон бол доорх жагсаалтаар ажиллана. Холбогдохгүй үед сүүлийн хадгалсан хуулбар, эс бөгөөс доорх жагсаалт.
+  supabase: { url: '', key: '' },
   // Бодит загвар, зураг, үзүүлэлт — үйлдвэрлэгчийн албан ёсны сайтаас (2026-12-02): GPO — gp-optics.com, Pulsar — pulsarvision.com.
-  // Үнэ, үлдэгдэл ЖИШЭЭ — бодитыг дэлгүүр Google Sheet-д бөглөнө. Үнийг зохиохгүй: хоосон бол «утсаар лавлана».
+  // Үнэ, үлдэгдлийг эзэн админаас оруулна (энд хоосон — «Утсаар лавлах»; зохиохгүй). Supabase холбогдохгүй үед энэ жагсаалт харагдана.
   // details — «Дэлгэрэнгүй үзүүлэлт»-д гарна ([нэр, утга]).
   products: [
     { brand: 'Pulsar', name: 'Thermion 2 LRF XP50 Pro', category: 'Тепловизор буун дуран', image: 'img/pulsar-thermion-2-lrf-xp50-pro.webp',
-      specs: ['640×480 мэдрэгч', '2–16× томруулалт', 'Зай хэмжигч 800 м'], price: '', stock: '2',
+      specs: ['640×480 мэдрэгч', '2–16× томруулалт', 'Зай хэмжигч 800 м'], price: '', stock: '',
       details: [['Мэдрэгч', '640×480, 17 мкм'], ['Дулааны мэдрэмж (NETD)', '< 25 мК'], ['Объектив', 'F50/1.0'], ['Томруулалт', '2–16×'], ['Илрүүлэх зай', '1800 м'],
         ['Лазер зай хэмжигч', '800 м хүртэл'], ['Дэлгэц', 'AMOLED HD, 1024×768'], ['Ажиллах хугацаа', '8.5 цаг'], ['Усны хамгаалалтын зэрэг', 'IPX7'], ['Жин', '1.05 кг']] },
     { brand: 'Pulsar', name: 'Telos LRF XT50', category: 'Тепловизор монокуляр', image: 'img/pulsar-telos-lrf-xt50.webp',
-      specs: ['1280×1024 мэдрэгч', '2–16× томруулалт', 'Зай хэмжигч 1200 м'], price: '', stock: 'захиалгаар',
+      specs: ['1280×1024 мэдрэгч', '2–16× томруулалт', 'Зай хэмжигч 1200 м'], price: '', stock: '',
       details: [['Мэдрэгч', '1280×1024, 12 мкм'], ['Дулааны мэдрэмж (NETD)', '< 40 мК'], ['Объектив', 'F50/1.0'], ['Томруулалт', '2–16× (Zoom Boost-оор 24×)'], ['Илрүүлэх зай', '2300 м'],
         ['Лазер зай хэмжигч', '1200 м хүртэл'], ['Дэлгэц', 'AMOLED HD, 1920×1080'], ['Ажиллах хугацаа', '8 цаг'], ['Усны хамгаалалтын зэрэг', 'IPX7'], ['Жин', '0.73 кг']] },
     { brand: 'Pulsar', name: 'Merger LRF XT50', category: 'Тепловизор бинокль', image: 'img/pulsar-merger-lrf-xt50.webp',
-      specs: ['1280×1024 мэдрэгч', '2–16× томруулалт', 'Зай хэмжигч 1500 м'], price: '', stock: '1',
+      specs: ['1280×1024 мэдрэгч', '2–16× томруулалт', 'Зай хэмжигч 1500 м'], price: '', stock: '',
       details: [['Мэдрэгч', '1280×1024, 12 мкм'], ['Дулааны мэдрэмж (NETD)', '< 40 мК'], ['Объектив', 'F50/1.0'], ['Томруулалт', '2–16×'], ['Илрүүлэх зай', '2300 м'],
         ['Лазер зай хэмжигч', '1500 м хүртэл'], ['Дэлгэц', 'AMOLED HD, 1280×960'], ['Ажиллах хугацаа', '6 цаг'], ['Усны хамгаалалтын зэрэг', 'IPX7'], ['Жин', '0.95 кг (батарейтай)']] },
     { brand: 'GPO', name: 'SPECTRA 8x 1.6-13x44i', category: 'Буун дуран', image: 'img/gpo-spectra-8x-1-6-13x44i.webp',
-      specs: ['1.6–13× томруулалт', '44 мм объектив', 'Гэрэлтүүлэгтэй тор'], price: '', stock: '3',
+      specs: ['1.6–13× томруулалт', '44 мм объектив', 'Гэрэлтүүлэгтэй тор'], price: '', stock: '',
       details: [['Томруулалт', '1.6–13×'], ['Объектив', '44 мм'], ['Харах талбай', '100 м-т 25.6–3.2 м'], ['Нүдний зай', '95 мм'], ['Нэг товшилтын шилжилт', '1 см / 100 м'],
         ['Тохируулгын хүрээ', '320 см / 100 м'], ['Параллакс', '10 м–∞'], ['Тор', 'G4i Fiber, гэрэлтүүлэгтэй; томруулахад хэмжээ нь өөрчлөгддөггүй (2-р фокусын хавтгай)'], ['Гол хоолойн голч', '30 мм'], ['Жин', '685 г']] },
     { brand: 'GPO', name: 'PASSION ED 10x42', category: 'Бинокль', image: 'img/gpo-passion-ed-10x42.webp',
-      specs: ['10× томруулалт', '42 мм объектив', 'Жин 725 г'], price: '', stock: '0',
+      specs: ['10× томруулалт', '42 мм объектив', 'Жин 725 г'], price: '', stock: '',
       details: [['Томруулалт', '10×'], ['Объектив', '42 мм'], ['Харах талбай', '1000 м-т 114 м'], ['Хамгийн ойрын фокусын зай', '2 м'], ['Нүдний зай', '16 мм'],
         ['Гэрэл нэвтрүүлэх чадвар', '90%'], ['Призм', 'Schmidt-Pechan'], ['Их бие', 'Магнийн хайлш, азотоор дүүргэсэн'], ['Хэмжээ', '138 × 127 × 55 мм'], ['Жин', '725 г']] },
     { brand: 'GPO', name: 'PASSION 16-48x65 APO', category: 'Ажиглалтын дуран', image: 'img/gpo-passion-16-48x65-apo.webp',
-      specs: ['16–48× томруулалт', '65 мм объектив', 'ED шил'], price: '', stock: '1',
+      specs: ['16–48× томруулалт', '65 мм объектив', 'ED шил'], price: '', stock: '',
       details: [['Томруулалт', '16–48×'], ['Объектив', '65 мм'], ['Харах талбай', '1000 м-т 46–24.5 м'], ['Нүдний зай', '20.5–18.5 мм'], ['Хамгийн ойрын фокусын зай', '4 м'],
         ['Шил', 'ED, 7 линзтэй окуляр'], ['Усны хамгаалалтын зэрэг', 'IPX5, азотоор дүүргэсэн'], ['Их бие', 'Магнийн хайлш'], ['Урт', '315 мм'], ['Жин', '1301 г']] },
   ],
@@ -92,7 +97,8 @@ const CONFIG = {
     { title: 'GPO-ийн албан ёсны борлуулагч', text: 'Германы GPO брэндийн буун дуран, дурангуудыг албан ёсны эрхтэйгээр зардаг.' },
     { title: 'Pulsar — албан ёсны нийлүүлэлт', text: 'Pulsar тепловизорыг албан ёсны борлуулагчаас нийлүүлдэг.' },
     { title: 'Ирж үзээд авна', text: 'Дэлгүүр дээр бараагаа биеэр үзэж, шалгаад авна.' },
-    { title: 'Үлдэгдэл үргэлж шинэ', text: 'Байгаа барааг энэ сайтаас шууд харна — эзэн нь өөрөө шинэчилдэг.' },
+    // stock: true — аль нэг бараанд үлдэгдлийн тоо орсон үед л харагдана (хоосон үед худал амлалт болохгүй)
+    { title: 'Үлдэгдэл үргэлж шинэ', text: 'Байгаа барааг энэ сайтаас шууд харна — эзэн нь өөрөө шинэчилдэг.', stock: true },
   ],
   steps: [
     { title: 'Сонгоно', text: 'Жагсаалтаас үлдэгдэлтэй барааг сонгоно.' },
@@ -219,7 +225,7 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0;letter-spacing:-.02em
 @keyframes live{50%{opacity:.3}}
 .card .btn{width:100%}
 .empty{color:var(--muted);text-align:center;padding:40px 0;grid-column:1/-1}
-.why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.why{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:16px}
 .why>div,.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;transition:border-color .3s,transform .3s var(--ease)}
 .why>div:hover,.step:hover{border-color:#b9c5cd;transform:translateY(-3px)}
 .why h3,.step h3{margin:10px 0 6px;font-size:18px}
@@ -254,6 +260,43 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 @media (max-width:899px){.hero-grid{grid-template-columns:1fr}.scope{max-width:340px;order:-1;margin-bottom:-6px}.grid{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:repeat(2,1fr)}.visit{grid-template-columns:1fr}nav{display:none}.bar .btn{margin-left:auto}}
 @media (max-width:599px){.wrap{padding:0 16px}.hero{padding:28px 0 24px}.grid,.steps{grid-template-columns:1fr}.why{grid-template-columns:1fr}.wty-list{margin-left:0;flex-basis:100%}.lead{font-size:17px}section{padding:48px 0}.bar .btn span.num{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+/* ===== Өнгөний сонголт (админаас): a — дээрх «Цасан камуфляж», b — «Khangai» (логоны хар хөх + улбар шар), c — «Шөнө» (бараан) =====
+   Цагаан дээр улбар шар бичвэр/товчинд бараан хувилбар (#b54300 / #c24800) — WCAG AA ≥ 4.5:1. Шөнөд товчны бичвэр хар хөх (5.0:1+). */
+:root[data-theme="b"]{--ink:#001d33;--hot:#e05500;--hot-ink:#b54300;
+  --heat:linear-gradient(90deg,#c24800,#fe6101 55%,#ff8a3d);--heat-ink:linear-gradient(90deg,#a63e00,#c24800 55%,#d04e00);
+  --fire:linear-gradient(90deg,#b54300,#c24800 55%,#cc4c00)}
+[data-theme="b"] .btn-hot{box-shadow:0 8px 28px rgba(194,72,0,.28)}
+[data-theme="b"] .btn-hot:hover{box-shadow:0 10px 36px rgba(194,72,0,.4)}
+[data-theme="b"] .eyebrow{color:#a63e00;border-color:#f1c9ac;background:rgba(254,97,1,.07)}
+[data-theme="b"] .card:hover{border-color:rgba(254,97,1,.38)}
+[data-theme="b"] .card::after{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(254,97,1,.07),transparent 45%)}
+[data-theme="b"] .why>.wide{background:radial-gradient(520px 180px at 0 0,rgba(254,97,1,.07),transparent 70%),var(--card)}
+[data-theme="b"] .tag{background:#001d33;border-color:#001d33}
+:root[data-theme="c"]{color-scheme:dark;--bg:#06121d;--bg2:#0b1d2d;--card:#0e2233;--line:#1f3b53;--ink:#e8f1f8;--muted:#a3b8ca;
+  --hot:#ff7a1a;--hot-ink:#ff9a52;--sun-ink:#ffc947;--ok:#6ee7a8;--no:#ff8f85;--wait:#ffcf66;
+  --heat:linear-gradient(90deg,#fe6101,#ff8a3d 55%,#ffb070);--heat-ink:linear-gradient(90deg,#ff7a1a,#ff9d52 55%,#ffc08a);
+  --fire:linear-gradient(90deg,#f05a00,#fe6101 55%,#ff7a1a)}
+[data-theme="c"] body::before{background:radial-gradient(900px 600px at 75% -10%,rgba(254,97,1,.13),transparent 60%),radial-gradient(700px 500px at 0 100%,rgba(30,90,140,.18),transparent 60%);background-size:auto}
+[data-theme="c"] header{background:rgba(6,18,29,.92)}
+[data-theme="c"] .callbar{background:rgba(6,18,29,.95)}
+[data-theme="c"] .logo img{mix-blend-mode:normal;background:#fff;border-radius:10px;padding:3px 7px}
+[data-theme="c"] .eyebrow{color:#ff9a52;border-color:#5a2c0c;background:rgba(254,97,1,.1)}
+[data-theme="c"] .btn-hot,[data-theme="c"] .dot{color:#001d33}
+[data-theme="c"] .btn-hot{box-shadow:0 8px 28px rgba(254,97,1,.28)}
+[data-theme="c"] .btn-ghost{background:var(--card);color:var(--ink);border-color:#2c4c68}
+[data-theme="c"] .chip:hover,[data-theme="c"] .why>div:hover,[data-theme="c"] .step:hover{border-color:#3d6585}
+[data-theme="c"] .chip[aria-pressed="true"]{background:#e8f1f8;color:#06121d;border-color:#e8f1f8}
+[data-theme="c"] .card{box-shadow:none}
+[data-theme="c"] .card:hover{border-color:rgba(254,97,1,.45);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+[data-theme="c"] .card::after{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(254,97,1,.09),transparent 45%)}
+[data-theme="c"] .art{background:radial-gradient(90% 80% at 50% 40%,#f6f9fb,#cfdbe5)}
+[data-theme="c"] .art.photo{background:radial-gradient(60% 62% at 50% 52%,#f6f9fb,#d8e3ec 70%,#b9c9d6)}
+[data-theme="c"] .tag{background:#001d33;color:#e8f1f8;border-color:#2c4c68}
+[data-theme="c"] .specs li{color:#c9dbea;background:#132c42}
+[data-theme="c"] .stock.ok{background:rgba(110,231,168,.14)}
+[data-theme="c"] .stock.no{background:rgba(255,143,133,.14)}
+[data-theme="c"] .stock.wait{background:rgba(255,207,102,.14)}
+[data-theme="c"] .why>.wide{border-color:#2c4c68;background:radial-gradient(520px 180px at 0 0,rgba(254,97,1,.12),transparent 70%),var(--card)}
 </style>
 </head>
 <body>
@@ -376,8 +419,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <script>
 (() => {
   const C = CONFIG, U = C.ui, $ = id => document.getElementById(id);
-  const tel = 'tel:+976' + C.shop.phone;
-  const phone = C.shop.phone.replace(/(\d{4})(\d{4})/, '$1-$2');
+  let tel = '', phone = ''; // дугаарыг applyShop() тохируулна (CONFIG эсвэл админ)
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;      // хөдөлгөөн багасгасан хэрэглэгч
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;    // хулганатай төхөөрөмж
@@ -393,20 +435,35 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   set('callHeroText', U.call); set('browse', U.browse); set('productsTitle', U.productsTitle); set('onlyStockText', U.onlyStock);
   set('whyTitle', U.whyTitle); set('stepsTitle', U.stepsTitle); set('visitTitle', U.visitTitle); set('visitNote', U.visitNote);
   set('lAddr', U.address); set('lHours', U.hours); set('lPhone', U.phone); set('callVisitText', U.callShort); set('callBarText', U.callShort); set('mapBtn', U.map);
-  $('brands').innerHTML = C.brands.map(b => `<div class="brand-chip"><b>${esc(b.name)}</b><span>${esc(b.note)}</span>${b.warranty ? `<em>${esc(U.warranty)} ${esc(b.warranty)}</em>` : ''}</div>`).join('');
-  for (const id of ['callTop', 'callHero', 'callVisit', 'callBar']) $(id).href = tel;
-  set('phoneTop', phone); set('phoneBar', '· ' + phone); set('phoneInfo', phone);
-  set('addr', C.shop.address); set('hours', C.shop.hours); set('delivery', C.delivery);
-  if (C.shop.mapUrl) $('mapBtn').href = C.shop.mapUrl; else { $('mapBtn').removeAttribute('href'); $('mapBtn').setAttribute('aria-disabled', 'true'); $('mapBtn').style.opacity = .45; }
-  // Баталгаа (брэнд бүрийн warranty-аас) — «Яагаад бид»-ийн эхэнд өргөн самбар
-  const wtyBrands = C.brands.filter(b => b.warranty);
+  set('delivery', C.delivery);
+  // ---- Дэлгүүрийн мэдээлэл: эхлээд CONFIG, админ тохируулсан бол Supabase-аас дахин (applyData) ----
+  const normPhone = s => { let d = String(s || '').replace(/\D/g, ''); if (d.length === 11 && d.startsWith('976')) d = d.slice(3); return d; };
+  function applyShop(s) {
+    const num = normPhone(s.phone) || normPhone(C.shop.phone);
+    tel = 'tel:+976' + num; phone = num.replace(/^(\d{4})(\d{4})$/, '$1-$2');
+    for (const id of ['callTop', 'callHero', 'callVisit', 'callBar']) $(id).href = tel;
+    set('phoneTop', phone); set('phoneBar', '· ' + phone); set('phoneInfo', phone);
+    set('addr', s.address || U.askInfo); set('hours', s.hours || U.askInfo);
+    const map = $('mapBtn');
+    if (/^https:\/\//i.test(s.mapUrl || '')) { map.href = s.mapUrl; map.removeAttribute('aria-disabled'); map.style.opacity = ''; }
+    else { map.removeAttribute('href'); map.setAttribute('aria-disabled', 'true'); map.style.opacity = .45; }
+    set('foot', '© ' + new Date().getFullYear() + ' ' + C.shop.name + ' · ' + C.delivery);
+    set('footPhone', U.phone + ': ' + phone + (s.email ? ' · ' + s.email : ''));
+  }
+  // ---- Брэнд: эхний дэлгэцийн хавтан + «Яагаад бид»-ийн эхэнд баталгааны өргөн самбар ----
   const shield = '<svg aria-hidden="true"><use href="#i-shield"/></svg>';
-  $('why').innerHTML = (wtyBrands.length ? `<div class="wide reveal"><span class="dot">${shield}</span><h3>${esc(U.warrantyTitle)}</h3>`
-      + `<dl class="wty-list">${wtyBrands.map(b => `<div><dt>${esc(b.name)}</dt><dd>${esc(b.warranty)}</dd></div>`).join('')}</dl></div>` : '')
-    + C.why.map((w, i) => `<div class="reveal" style="--d:${i * 90}ms"><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p></div>`).join('');
+  let stockShown = false; // үлдэгдлийн тоо орсон эсэх (applyData тохируулна)
+  function applyBrands(list) {
+    C.brands = list;
+    $('brands').innerHTML = list.map(b => `<div class="brand-chip"><b>${esc(b.name)}</b><span>${esc(b.note)}</span>${b.warranty ? `<em>${esc(U.warranty)} ${esc(b.warranty)}</em>` : ''}</div>`).join('');
+    const wty = list.filter(b => b.warranty);
+    $('why').innerHTML = (wty.length ? `<div class="wide reveal"><span class="dot">${shield}</span><h3>${esc(U.warrantyTitle)}</h3>`
+        + `<dl class="wty-list">${wty.map(b => `<div><dt>${esc(b.name)}</dt><dd>${esc(b.warranty)}</dd></div>`).join('')}</dl></div>` : '')
+      + C.why.filter(w => !w.stock || stockShown).map((w, i) => `<div class="reveal" style="--d:${i * 90}ms"><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p></div>`).join('');
+    $('why').style.setProperty('--n', C.why.filter(w => !w.stock || stockShown).length);
+  }
+  applyShop(C.shop); applyBrands(C.brands);
   $('steps').innerHTML = C.steps.map((s, i) => `<div class="step reveal" style="--d:${i * 90}ms"><span class="dot">${i + 1}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('');
-  set('foot', '© ' + new Date().getFullYear() + ' ' + C.shop.name + ' · ' + C.delivery);
-  set('footPhone', U.phone + ': ' + phone + (C.shop.email ? ' · ' + C.shop.email : ''));
   set('footNote', U.countNote);
 
   // ---- Гүйлгэхэд дараалан гарч ирэх ----
@@ -513,7 +570,46 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       const card = e.target.closest('.card'); if (card && !card.contains(e.relatedTarget)) card.style.transform = '';
     });
   }
-  loadProducts().then(list => { ALL = list; render(); });
+  // ---- Өнгө (админаас): a — Цасан камуфляж, b — Khangai, c — Шөнө. ?theme=b — хадгалахгүйгээр урьдчилан харах ----
+  const THEME_BG = { a: '#f4f6f7', b: '#f4f6f7', c: '#06121d' };
+  const preview = /^[abc]$/.test(new URLSearchParams(location.search).get('theme') || '');
+  function applyTheme(t) {
+    if (!THEME_BG[t] || preview) return;
+    if (t === 'a') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
+    document.querySelector('meta[name="theme-color"]').content = THEME_BG[t];
+    try { localStorage.setItem('kh-theme', t); } catch (e) {}
+  }
+  // ---- Supabase: эзэн админаас засдаг өгөгдөл. Холбогдохгүй бол сүүлийн хадгалсан хуулбар, эс бөгөөс CONFIG ----
+  const SB = C.supabase || {}, CACHE = 'kh-data-v1';
+  const sbGet = path => fetch(SB.url + '/rest/v1/' + path, { headers: { apikey: SB.key }, cache: 'no-store' })
+    .then(r => { if (!r.ok) throw Error(r.status); return r.json(); });
+  async function loadData() {
+    if (SB.url && SB.key) {
+      try {
+        const [st, brands, products] = await Promise.all([sbGet('kh_settings?select=*&id=eq.1'),
+          sbGet('kh_brands?select=name,note,warranty&visible=is.true&order=sort.asc,id.asc'),
+          sbGet('kh_products?select=*&visible=is.true&order=sort.asc,id.asc')]);
+        const s = st[0] || {};
+        const d = { theme: s.theme, brands, shop: { phone: s.phone, address: s.address, hours: s.hours, mapUrl: s.map_url, email: s.email },
+          products: products.map(p => ({ brand: p.brand, name: p.name, category: p.category, specs: p.specs || [], price: p.price, stock: p.stock,
+            image: p.image, warranty: p.warranty, details: Array.isArray(p.details) ? p.details : [], icon: iconFor(p.category) })) };
+        try { localStorage.setItem(CACHE, JSON.stringify(d)); } catch (e) {}
+        return d;
+      } catch (e) {
+        console.warn('Supabase уншигдсангүй — сүүлийн хадгалсан хуулбарыг харууллаа', e);
+        try { const c = JSON.parse(localStorage.getItem(CACHE) || 'null'); if (c && Array.isArray(c.products)) return c; } catch (e2) {}
+      }
+    }
+    return { products: await loadProducts() };
+  }
+  function applyData(d) {
+    if (d.theme) applyTheme(d.theme);
+    if (d.shop) applyShop(d.shop);
+    stockShown = d.products.some(p => /^\d+$/.test(String(p.stock ?? '').trim()));
+    applyBrands(d.brands || C.brands);
+    ALL = d.products; render(); reveal(document);
+  }
+  loadData().then(applyData);
 })();
 </script>
 <script>

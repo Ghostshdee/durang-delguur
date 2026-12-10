@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Админ — Khangai Outdoor</title>
+<!-- Эзний засварын хэсэг: хайлтад орохгүй -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<style>
+:root{--bg:#f3f5f7;--card:#fff;--line:#d9e0e6;--field:#c4cfd8;--ink:#0f1f2c;--muted:#56656f;--navy:#001d33;--brand:#c24800;--brand2:#a63e00;
+  --bad:#b4232a;--good:#137a43;--warn:#8a5a00;--r:14px;--font:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--font)}
+[hidden]{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+h1,h2,h3{margin:0 0 12px;line-height:1.2;color:var(--navy)}
+h1{font-size:24px}h2{font-size:19px}h3{font-size:17px}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid #fe6101;outline-offset:2px}
+
+/* Дээд мөр */
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
+.brand img{display:block;height:40px;width:auto;mix-blend-mode:multiply}
+.brand span{padding:2px 8px;border-radius:6px;background:var(--navy);color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em}
+.who{margin-left:auto;display:flex;align-items:center;gap:2px;min-width:0;font-size:14px;color:var(--muted)}
+#whoEmail{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:30vw;margin-right:4px}
+@media (max-width:479px){#whoEmail{display:none}}
+.lnk{background:none;border:0;padding:10px 8px;font:inherit;font-weight:700;color:var(--navy);text-decoration:none;cursor:pointer;border-radius:8px;white-space:nowrap}
+.lnk:hover{background:#eef2f5}
+main{padding-top:18px;padding-bottom:90px}
+
+/* Хавтан, маягт */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:0 0 16px}
+.narrow{max-width:440px;margin:28px auto}
+label{display:block;margin:0 0 14px;font-weight:600;font-size:15px}
+input,select,textarea{display:block;width:100%;margin-top:6px;min-height:46px;padding:10px 12px;border:1.5px solid var(--field);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:400}
+textarea{min-height:72px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#7d8b96}
+small,.hint{display:block;color:var(--muted);font-weight:400;font-size:13.5px}
+small{margin-top:5px}
+.hint{margin:0 0 12px;font-size:14px}
+.err{color:var(--bad);font-weight:600;margin:4px 0 12px}
+.err:empty{display:none}
+.pass{position:relative}
+.pass .lnk{position:absolute;right:4px;bottom:2px;font-size:14px}
+.pass input{padding-right:78px}
+
+/* Товч */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:10px;border:1.5px solid var(--field);background:#fff;color:var(--navy);font:inherit;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:#94a6b4}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand2);border-color:var(--brand2)}
+.btn.danger{color:var(--bad);border-color:#e3b5b8;background:#fff}
+.btn.danger[data-armed]{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.sm{min-height:40px;padding:0 14px;font-size:15px}
+.btn:disabled{opacity:.6;cursor:progress}
+.btn.wide{width:100%}
+
+/* Хэсгүүд */
+.tabs{display:flex;gap:4px;margin:0 0 16px;padding:4px;background:#e3e8ed;border-radius:12px;overflow-x:auto}
+.tabs [role=tab]{flex:1 0 auto;min-height:44px;padding:0 14px;border:0;border-radius:9px;background:transparent;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
+.tabs [aria-selected=true]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,20,40,.14)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.toolbar input,.toolbar select{margin:0;width:auto;flex:1 1 150px}
+.toolbar .btn{flex:0 0 auto}
+.sum{margin:0 0 10px;color:var(--muted);font-size:14px}
+
+/* Жагсаалт */
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.item{display:grid;grid-template-columns:64px 1fr;gap:10px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+.item.brand{grid-template-columns:1fr}
+.item.off{background:#f6f7f8;border-style:dashed}
+.item.off .thumb,.item.off .info b{opacity:.55}
+.thumb{width:64px;height:48px;border-radius:8px;background:radial-gradient(#fff,#e9eef2);display:grid;place-items:center;overflow:hidden;cursor:pointer;font-size:20px}
+.thumb img{width:100%;height:100%;object-fit:contain;padding:2px}
+.info{min-width:0;display:flex;flex-direction:column;cursor:pointer}
+.info b{overflow-wrap:anywhere;color:var(--navy)}
+.sub{color:var(--muted);font-size:14px}
+.badge{display:inline-block;padding:0 7px;border-radius:6px;background:#e6ebef;color:#46545f;font-style:normal;font-size:12.5px;font-weight:700}
+.badge.ok{background:#e1f3e8;color:var(--good)}
+.ctl{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.item.brand .ctl{justify-content:flex-end}
+.stepper{display:flex;align-items:center;gap:4px}
+.stepper button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--field);background:#fff;font:inherit;font-size:22px;font-weight:700;line-height:1;color:var(--navy);cursor:pointer}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper output{min-width:74px;text-align:center;font-weight:800}
+.stepper .ok{color:var(--good)}.stepper .no{color:var(--bad)}.stepper .ask{color:var(--warn);font-size:14px}
+.acts{display:flex;align-items:center;gap:2px}
+.ic{width:38px;height:40px;border-radius:10px;border:0;background:transparent;font:inherit;font-size:18px;color:var(--muted);cursor:pointer}
+.ic:hover{background:#eef2f5;color:var(--navy)}
+.ic:disabled{opacity:.3;cursor:default;background:transparent}
+.empty{padding:26px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:var(--r)}
+@media (min-width:720px){
+  .item{grid-template-columns:72px 1fr auto}
+  .item.brand{grid-template-columns:1fr auto}
+  .thumb{width:72px;height:54px}
+  .ctl{grid-column:auto;gap:18px}
+}
+
+/* Цонх (бараа, брэнд засах) */
+dialog{width:min(640px,calc(100% - 24px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:16px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,16,30,.55)}
+dialog form{display:flex;flex-direction:column;max-height:inherit}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 10px 16px;border-bottom:1px solid var(--line)}
+.dhead h2{margin:0}
+.dhead .ic{font-size:26px}
+.dbody{padding:16px;overflow:auto;flex:1}
+.dfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);background:#f8fafb}
+.dfoot .sp{flex:1}
+@media (max-width:719px){
+  dialog{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border-radius:0}
+  dialog form{height:100%;max-height:100%}
+}
+.preview{position:relative;aspect-ratio:16/10;border:1px dashed var(--field);border-radius:12px;background:radial-gradient(60% 62% at 50% 52%,#fff,#f1f4f6 70%,#e4e9ed);display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:14px;text-align:center;padding:0 16px}
+.preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px}
+.preview .sz{position:absolute;right:8px;bottom:8px;padding:2px 8px;border-radius:6px;background:rgba(0,29,51,.78);color:#fff;font-size:12px}
+.imgbox{margin:0 0 16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.file{position:relative;overflow:hidden;margin:0;font-size:16px;font-weight:700}
+.file:focus-within{outline:3px solid #fe6101;outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:8px 12px 2px;margin:0 0 14px}
+legend{font-weight:600;font-size:15px;padding:0 4px}
+.opt{display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 6px;font-weight:500}
+.opt input[type=radio],.check input{width:22px;height:22px;min-height:0;margin:0;flex:0 0 auto;accent-color:var(--brand)}
+.opt input[type=number]{display:inline-block;width:100px;margin:0}
+.check{display:flex;align-items:center;gap:10px;min-height:44px}
+.multi{margin:0 0 14px}
+.lbl{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.lbl small{display:inline;margin:0}
+.mrow{display:flex;gap:6px;margin:0 0 6px}
+.mrow input{margin:0;min-width:0}
+
+/* Өнгө */
+.themes{display:grid;gap:12px}
+@media (min-width:720px){.themes{grid-template-columns:repeat(3,1fr)}}
+.theme{display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden}
+.theme.cur{border-color:var(--brand);box-shadow:0 0 0 3px rgba(194,72,0,.16)}
+.mini{aspect-ratio:16/10;padding:10px;display:grid;gap:8px;grid-template-rows:auto 1fr auto;background:var(--tbg)}
+.mini.a{background:linear-gradient(rgba(244,246,247,.5),rgba(244,246,247,.5)),url("../img/camo-snow.svg") 0 0/170px 170px,var(--tbg)}
+.mbar{display:flex;align-items:center;justify-content:space-between;padding:4px 8px;border-radius:8px;background:var(--tbar);border:1px solid var(--tline)}
+.mbar img{display:block;height:22px;width:auto;mix-blend-mode:multiply}
+.mbar img.plate{mix-blend-mode:normal;background:#fff;border-radius:4px;padding:1px 4px}
+.mbar i{width:44px;height:9px;border-radius:5px;background:var(--tbtn)}
+.mhero{display:grid;gap:6px;align-content:center}
+.mhero b{display:block;height:10px;width:82%;border-radius:5px;background:var(--tink);opacity:.85}
+.mhero b.s{width:56%;opacity:.4}
+.mbtn{justify-self:start;margin-top:4px;padding:4px 10px;border-radius:7px;background:var(--tbtn);color:var(--tbtnink);font-size:12px;font-weight:800}
+.mcards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.mcards span{height:30px;border-radius:7px;background:var(--tcard);border:1px solid var(--tline)}
+.tinfo{display:flex;flex-direction:column;gap:4px;flex:1;padding:12px 14px 14px}
+.tinfo h3{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tinfo p{margin:0;flex:1;color:var(--muted);font-size:14px}
+
+/* Мэдэгдэл */
+.toast{position:fixed;left:50%;bottom:18px;z-index:50;max-width:calc(100% - 32px);padding:12px 18px;border-radius:12px;background:var(--navy);color:#fff;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translate(-50%,calc(100% + 40px));visibility:hidden;transition:transform .25s,visibility .25s}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast.bad{background:var(--bad)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../" title="Сайт руу"><img src="../img/logo.webp" alt="Khangai Outdoor" width="330" height="168"><span>Админ</span></a>
+    <div class="who" id="who" hidden>
+      <span id="whoEmail"></span>
+      <a class="lnk" href="../" target="_blank" rel="noopener">Сайт ↗</a>
+      <button class="lnk" type="button" id="logout">Гарах</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <noscript><p class="panel">Админ ажиллахын тулд хөтчийн JavaScript асаалттай байх ёстой.</p></noscript>
+
+  <!-- Supabase тохируулаагүй үед -->
+  <section class="panel narrow" id="vSetup" hidden>
+    <h1>Админ хараахан холбогдоогүй байна</h1>
+    <p>Барааны мэдээллийг хадгалах сан тохируулагдсаны дараа энд имэйл, нууц үгээрээ нэвтэрч засна. Тохиргоог сайтыг хийсэн хүн хийнэ.</p>
+    <a class="btn" href="../">← Сайт руу буцах</a>
+  </section>
+
+  <!-- Нэвтрэх -->
+  <section class="panel narrow" id="vLogin" hidden>
+    <h1>Нэвтрэх</h1>
+    <form id="fLogin" novalidate>
+      <label>Имэйл<input type="email" id="lEmail" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"></label>
+      <label class="pass">Нууц үг<input type="password" id="lPass" autocomplete="current-password"><button class="lnk" type="button" id="lShow" aria-pressed="false">Харах</button></label>
+      <p class="err" id="lErr" role="alert"></p>
+      <button class="btn primary wide" type="submit" id="lBtn">Нэвтрэх</button>
+    </form>
+    <p class="hint" style="margin:14px 0 0">Нууц үгээ мартсан бол сайтыг хийсэн хүнд хандана уу.</p>
+  </section>
+
+  <!-- Засварын хэсэг -->
+  <section id="vApp" hidden>
+    <div class="tabs" role="tablist" aria-label="Засах хэсгүүд">
+      <button role="tab" type="button" id="t-products" aria-controls="products" aria-selected="true">Бараа</button>
+      <button role="tab" type="button" id="t-brands" aria-controls="brands" aria-selected="false" tabindex="-1">Брэнд</button>
+      <button role="tab" type="button" id="t-shop" aria-controls="shop" aria-selected="false" tabindex="-1">Дэлгүүр</button>
+      <button role="tab" type="button" id="t-theme" aria-controls="theme" aria-selected="false" tabindex="-1">Өнгө</button>
+    </div>
+
+    <div role="tabpanel" id="products" aria-labelledby="t-products">
+      <div class="toolbar">
+        <input type="search" id="pSearch" placeholder="Хайх: нэр, брэнд, ангилал" aria-label="Бараа хайх">
+        <select id="pBrand" aria-label="Брэндээр шүүх"></select>
+        <button class="btn primary" type="button" id="pAdd">+ Бараа нэмэх</button>
+      </div>
+      <p class="sum" id="pSum"></p>
+      <ul class="list" id="pList"></ul>
+    </div>
+
+    <div role="tabpanel" id="brands" aria-labelledby="t-brands" hidden>
+      <p class="hint">Брэнд сайтын нүүр хэсэг болон «Баталгаа» самбарт харагдана. Бараа брэндээрээ шүүгдэнэ.</p>
+      <div class="toolbar"><button class="btn primary" type="button" id="bAdd">+ Брэнд нэмэх</button></div>
+      <ul class="list" id="bList"></ul>
+    </div>
+
+    <div role="tabpanel" id="shop" aria-labelledby="t-shop" hidden>
+      <form class="panel" id="fShop" novalidate>
+        <h2>Дэлгүүрийн мэдээлэл</h2>
+        <label>Утас<input id="sPhone" inputmode="tel" autocomplete="off" placeholder="8 оронтой дугаар"></label>
+        <label>Хаяг<textarea id="sAddr" rows="2" placeholder="Жишээ: Улаанбаатар, … дүүрэг, … төв, 1 давхар"></textarea><small>Хоосон бол сайтад «Утсаар лавлана уу» гэж гарна.</small></label>
+        <label>Цагийн хуваарь<input id="sHours" placeholder="Жишээ: Даваа–Баасан 10:00–19:00, Бямба 11:00–17:00"></label>
+        <label>Газрын зургийн холбоос<input id="sMap" type="url" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://maps.app.goo.gl/…"><small>Google Maps дээр дэлгүүрээ олоод «Хуваалцах» → «Холбоос хуулах».</small></label>
+        <label>Имэйл<input id="sEmail" type="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="Заавал биш"></label>
+        <p class="err" id="sErr" role="alert"></p>
+        <button class="btn primary" type="submit" id="sSave">Хадгалах</button>
+      </form>
+      <form class="panel" id="fPass" novalidate>
+        <h2>Нууц үг солих</h2>
+        <label>Шинэ нууц үг<input type="password" id="nPass" autocomplete="new-password"></label>
+        <label>Дахин бичих<input type="password" id="nPass2" autocomplete="new-password"></label>
+        <p class="err" id="nErr" role="alert"></p>
+        <button class="btn" type="submit" id="nSave">Солих</button>
+      </form>
+    </div>
+
+    <div role="tabpanel" id="theme" aria-labelledby="t-theme" hidden>
+      <p class="hint">Сайтын өнгийг сонгоно. «Урьдчилан харах» нь сайтыг шинэ цонхонд тухайн өнгөөр нээнэ (хадгалахгүй).</p>
+      <div class="themes" id="themes"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Бараа нэмэх, засах -->
+<dialog id="dProduct" aria-labelledby="dpTitle">
+  <form id="fProduct" novalidate>
+    <div class="dhead"><h2 id="dpTitle">Бараа</h2><button class="ic" type="button" data-close aria-label="Хаах">×</button></div>
+    <div class="dbody">
+      <div class="imgbox">
+        <div class="preview" id="dpPreview"></div>
+        <div class="row">
+          <label class="btn file">Зураг сонгох<input class="vh" type="file" id="dpFile" accept="image/*"></label>
+          <button class="btn" type="button" id="dpNoImg">Зургийг хасах</button>
+        </div>
+        <small>Утаснаасаа шууд зураг авч болно. Сайтад тохируулж автоматаар жижигрүүлнэ.</small>
+      </div>
+      <label>Брэнд<select id="dpBrand"></select></label>
+      <label>Нэр<input id="dpName" placeholder="Жишээ: Thermion 2 LRF XP50 Pro"></label>
+      <label>Ангилал<input id="dpCat" list="cats" placeholder="Жишээ: Буун дуран"></label>
+      <datalist id="cats"></datalist>
+      <fieldset>
+        <legend>Үлдэгдэл</legend>
+        <label class="opt"><input type="radio" name="st" value="n"> Тоогоор: <input type="number" id="dpNum" min="0" step="1" inputmode="numeric" aria-label="Үлдэгдлийн тоо"> ш</label>
+        <label class="opt"><input type="radio" name="st" value="order"> Захиалгаар</label>
+        <label class="opt"><input type="radio" name="st" value="ask"> Утсаар лавлах</label>
+      </fieldset>
+      <label>Үнэ (₮)<input id="dpPrice" inputmode="numeric" placeholder="Жишээ: 4500000"><small id="dpPriceView"></small></label>
+      <div class="multi">
+        <span class="lbl">Товч үзүүлэлт <small>(картанд харагдана, 3 хүртэл)</small></span>
+        <div id="dpSpecs"></div>
+        <button class="btn sm" type="button" id="dpSpecAdd">+ Үзүүлэлт нэмэх</button>
+      </div>
+      <label>Баталгаа<input id="dpWty" placeholder="Хоосон бол брэндийнх (жишээ: 3 жил)"></label>
+      <div class="multi">
+        <span class="lbl">Дэлгэрэнгүй үзүүлэлт <small>(«Дэлгэрэнгүй үзүүлэлт» товчийг дарахад гарна)</small></span>
+        <div id="dpDetails"></div>
+        <button class="btn sm" type="button" id="dpDetAdd">+ Мөр нэмэх</button>
+      </div>
+      <label class="check"><input type="checkbox" id="dpVisible"> Сайтад харуулах</label>
+      <p class="err" id="dpErr" role="alert"></p>
+    </div>
+    <div class="dfoot">
+      <button class="btn danger" type="button" id="dpDel">Устгах</button>
+      <span class="sp"></span>
+      <button class="btn" type="button" data-close>Болих</button>
+      <button class="btn primary" type="submit" id="dpSave">Хадгалах</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Брэнд нэмэх, засах -->
+<dialog id="dBrand" aria-labelledby="dbTitle">
+  <form id="fBrand" novalidate>
+    <div class="dhead"><h2 id="dbTitle">Брэнд</h2><button class="ic" type="button" data-close aria-label="Хаах">×</button></div>
+    <div class="dbody">
+      <label>Нэр<input id="dbName" placeholder="Жишээ: Pulsar"></label>
+      <label>Тайлбар<input id="dbNote" placeholder="Жишээ: Албан ёсны борлуулагч"></label>
+      <label>Баталгаа<input id="dbWty" placeholder="Жишээ: 3 жил"><small>Энэ брэндийн бүх бараанд харагдана (бараа тус бүрд өөрчилж болно).</small></label>
+      <label class="check"><input type="checkbox" id="dbVisible"> Сайтад харуулах</label>
+      <p class="err" id="dbErr" role="alert"></p>
+    </div>
+    <div class="dfoot">
+      <button class="btn danger" type="button" id="dbDel">Устгах</button>
+      <span class="sp"></span>
+      <button class="btn" type="button" data-close>Болих</button>
+      <button class="btn primary" type="submit" id="dbSave">Хадгалах</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+  // Supabase төслийн хаяг ба publishable түлхүүр (нийтэд ил — нууц биш). ../index.html-ийн CONFIG.supabase-тай ИЖИЛ байна.
+  const SUPA = { url: '', key: '' };
+  const BUCKET = 'kh-images', IMG_W = 760, IMG_H = 475, IMG_MAX = 60 * 1024, SESSION = 'kh-admin-session';
+  // Сайтын өнгө: a — одоогийн, b — логоны, c — бараан. Утгууд ../index.html-ийн :root ба [data-theme]-тэй ижил.
+  const THEMES = [
+    { id: 'a', name: 'Цасан камуфляж', text: 'Одоогийн загвар — цайвар дэвсгэр дээр цасан камуфляжийн хээ, улаан товч.',
+      bg: '#f4f6f7', bar: '#f4f6f7', card: '#fff', ink: '#1a242c', line: '#d7dee3', btn: 'linear-gradient(90deg,#b02525,#c92a2a 55%,#d63333)', btnInk: '#fff' },
+    { id: 'b', name: 'Khangai', text: 'Логоны өнгө — хар хөх бичвэр, улбар шар товч.',
+      bg: '#f4f6f7', bar: '#f4f6f7', card: '#fff', ink: '#001d33', line: '#d7dee3', btn: 'linear-gradient(90deg,#b54300,#c24800 55%,#cc4c00)', btnInk: '#fff' },
+    { id: 'c', name: 'Шөнө', text: 'Бараан хар хөх дэвсгэр, улбар шар товч — шөнийн агнуурын уур амьсгал.',
+      bg: '#06121d', bar: '#06121d', card: '#0e2233', ink: '#e8f1f8', line: '#1f3b53', btn: 'linear-gradient(90deg,#f05a00,#fe6101 55%,#ff7a1a)', btnInk: '#001d33' }
+  ];
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const SITE = new URL('../', location.href);
+  const imgUrl = s => !s ? '' : /^(https?:|blob:)/i.test(s) ? s : new URL(s, SITE).href;
+  const isNum = s => /^\d+$/.test(String(s ?? '').trim());
+  const digits = s => String(s ?? '').replace(/\D/g, '');
+  const money = s => digits(s) ? Number(digits(s)).toLocaleString('en-US') + '₮' : '';
+  const bySort = (a, b) => a.sort - b.sort || a.id - b.id;
+  const fail = (msg, extra) => Object.assign(new Error(msg), extra);
+  if (window.top !== window.self) document.documentElement.hidden = true; // өөр сайтын дотор (iframe) нээхгүй
+
+  // ---- Мэдэгдэл, харагдац ----
+  let toastTimer;
+  function toast(msg, bad) {
+    const t = $('toast'); t.textContent = msg; t.className = 'toast show' + (bad ? ' bad' : '');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.className = 'toast' + (bad ? ' bad' : ''); }, bad ? 5000 : 2400);
+  }
+  function show(view) {
+    for (const v of ['vSetup', 'vLogin', 'vApp']) $(v).hidden = v !== view;
+    $('who').hidden = view !== 'vApp';
+  }
+  function busy(btn, on, label) {
+    if (on) { btn.dataset.label = btn.textContent; btn.textContent = label; btn.disabled = true; }
+    else { if (btn.dataset.label) btn.textContent = btn.dataset.label; delete btn.dataset.label; btn.disabled = false; }
+  }
+  // Устгах товч: эхний дарахад «Дахин дарж баталгаажуулна», 4 секундын дотор дахин дарвал л устгана
+  function twoStep(btn, run) {
+    if (btn.dataset.armed) { delete btn.dataset.armed; clearTimeout(btn._t); btn.textContent = 'Устгах'; return run(); }
+    btn.dataset.armed = '1'; btn.textContent = 'Дахин дарж баталгаажуулна';
+    btn._t = setTimeout(() => { delete btn.dataset.armed; btn.textContent = 'Устгах'; }, 4000);
+  }
+  function unarm(btn) { delete btn.dataset.armed; clearTimeout(btn._t); btn.textContent = 'Устгах'; }
+  function errText(e) {
+    if (e.net) return 'Интернэт холболтоо шалгаад дахин оролдоно уу.';
+    if (e.auth) return 'Нэвтрэх хугацаа дууссан — дахин нэвтэрнэ үү.';
+    if (e.status === 403 || e.code === '42501' || e.code === '403') return 'Эрх алга — энэ имэйлээр засах боломжгүй.';
+    if (e.status === 413 || e.code === '413') return 'Зураг хэт том байна — өөр зураг сонгоно уу.';
+    if (e.code === '23514' || e.code === '23502') return 'Заавал бөглөх талбар хоосон байна.';
+    if (e.status === 404 || e.code === 'PGRST205' || e.code === '42P01' || e.code === '42883') return 'Өгөгдлийн сан бэлэн биш байна — сайтыг хийсэн хүнд хэлнэ үү.';
+    return 'Алдаа гарлаа' + (e.status ? ' (' + e.status + ')' : '') + '. Дахин оролдоно уу.';
+  }
+  function oops(e) {
+    console.warn(e);
+    if (e.auth) { keep(null); closeDialogs(); show('vLogin'); $('lErr').textContent = errText(e); return; }
+    toast(errText(e), true);
+  }
+
+  // ---- Нэвтрэлт (Supabase Auth) — токеныг энэ төхөөрөмжид хадгална ----
+  let session = null;
+  try { session = JSON.parse(localStorage.getItem(SESSION) || 'null'); } catch (e) { session = null; }
+  function keep(s) { session = s; try { if (s) localStorage.setItem(SESSION, JSON.stringify(s)); else localStorage.removeItem(SESSION); } catch (e) {} }
+  async function authCall(path, body, bearer, method = 'POST') {
+    const h = { apikey: SUPA.key, 'Content-Type': 'application/json' };
+    if (bearer) h.Authorization = 'Bearer ' + bearer;
+    let r;
+    try { r = await fetch(SUPA.url + '/auth/v1/' + path, { method, headers: h, body: JSON.stringify(body) }); }
+    catch (e) { throw fail('net', { net: true }); }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw fail(j.msg || j.error_description || j.message || String(r.status), { status: r.status, code: j.error_code || j.error || '' });
+    return j;
+  }
+  const toSession = j => ({ access_token: j.access_token, refresh_token: j.refresh_token,
+    expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600),
+    email: (j.user && j.user.email) || (session && session.email) || '' });
+  let refreshing = null;
+  async function token() {
+    if (!session) throw fail('auth', { auth: true });
+    if (session.expires_at - 60 > Date.now() / 1000) return session.access_token;
+    // Хугацаа дуусах гэж байвал шинэчилнэ (зэрэг олон хүсэлт нэг л удаа шинэчилнэ)
+    refreshing = refreshing || authCall('token?grant_type=refresh_token', { refresh_token: session.refresh_token })
+      .then(j => keep(toSession(j))).finally(() => { refreshing = null; });
+    try { await refreshing; } catch (e) { if (e.net) throw e; keep(null); throw fail('auth', { auth: true }); }
+    return session.access_token;
+  }
+  async function api(path, opt = {}, again = true) {
+    const h = { apikey: SUPA.key, Authorization: 'Bearer ' + await token(), ...(opt.headers || {}) };
+    if (opt.prefer) h.Prefer = opt.prefer;
+    if (opt.body !== undefined) h['Content-Type'] = opt.type || 'application/json';
+    let r;
+    try {
+      r = await fetch(SUPA.url + path, { method: opt.method || 'GET', headers: h, cache: 'no-store',
+        body: opt.body === undefined ? undefined : opt.type ? opt.body : JSON.stringify(opt.body) });
+    } catch (e) { throw fail('net', { net: true }); }
+    if (r.status === 401 && again && session) { session.expires_at = 0; return api(path, opt, false); }
+    const text = await r.text();
+    let j = null; try { j = text ? JSON.parse(text) : null; } catch (e) { j = null; }
+    if (!r.ok) throw fail((j && (j.message || j.msg || j.error)) || String(r.status), { status: r.status, code: String((j && (j.code || j.statusCode)) || '') });
+    return j;
+  }
+  const rest = (table, q) => '/rest/v1/' + table + (q ? '?' + q : '');
+  // Хадгалсан мөрийг буцааж авна. Хоосон ирвэл эрхгүй (RLS) эсвэл мөр устсан гэсэн үг.
+  async function save(table, row, id) {
+    const res = id == null
+      ? await api(rest(table), { method: 'POST', body: row, prefer: 'return=representation' })
+      : await api(rest(table, 'id=eq.' + id), { method: 'PATCH', body: row, prefer: 'return=representation' });
+    if (!Array.isArray(res) || !res.length) throw fail('rls', { status: 403 });
+    return res[0];
+  }
+  async function remove(table, id) {
+    const res = await api(rest(table, 'id=eq.' + id), { method: 'DELETE', prefer: 'return=representation' });
+    if (!Array.isArray(res) || !res.length) throw fail('rls', { status: 403 });
+  }
+
+  // ---- Эхлэх, нэвтрэх, гарах ----
+  let PRODUCTS = [], BRANDS = [], SETTINGS = {};
+  async function enter() {
+    if (await api('/rest/v1/rpc/kh_is_admin', { method: 'POST', body: {} }) !== true) { logout(true); throw fail('notAdmin', { notAdmin: true }); }
+    const [s, b, p] = await Promise.all([api(rest('kh_settings', 'select=*&id=eq.1')),
+      api(rest('kh_brands', 'select=*&order=sort.asc,id.asc')), api(rest('kh_products', 'select=*&order=sort.asc,id.asc'))]);
+    SETTINGS = s[0] || { id: 1, theme: 'a', phone: '', address: '', hours: '', map_url: '', email: '' };
+    BRANDS = b; PRODUCTS = p.map(x => ({ ...x, specs: Array.isArray(x.specs) ? x.specs : [], details: Array.isArray(x.details) ? x.details : [] }));
+    $('whoEmail').textContent = session.email;
+    renderProducts(); renderBrands(); fillShop(); renderThemes();
+    show('vApp'); openTab(location.hash.slice(1));
+  }
+  const loginErr = e => e.notAdmin ? 'Энэ имэйлд засах эрх алга. Сайтыг хийсэн хүнд хандана уу.'
+    : e.code === 'invalid_credentials' || e.code === 'invalid_grant' ? 'Имэйл эсвэл нууц үг буруу байна.'
+    : e.code === 'email_not_confirmed' ? 'Имэйл баталгаажаагүй байна — сайтыг хийсэн хүнд хэлнэ үү.'
+    : e.status === 429 ? 'Хэт олон удаа оролдлоо — хэдэн минут хүлээгээд дахин оролдоно уу.'
+    : e.status === 400 ? 'Имэйл эсвэл нууц үг буруу байна.' : errText(e);
+  $('fLogin').addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = $('lEmail').value.trim(), password = $('lPass').value;
+    $('lErr').textContent = '';
+    if (!email || !password) { $('lErr').textContent = 'Имэйл, нууц үгээ бичнэ үү.'; return; }
+    busy($('lBtn'), true, 'Нэвтэрч байна…');
+    try {
+      keep(toSession(await authCall('token?grant_type=password', { email, password })));
+      $('lPass').value = '';
+      await enter();
+    } catch (err) { console.warn(err); $('lErr').textContent = loginErr(err); }
+    finally { busy($('lBtn'), false); }
+  });
+  $('lShow').addEventListener('click', () => {
+    const on = $('lPass').type === 'password';
+    $('lPass').type = on ? 'text' : 'password'; $('lShow').textContent = on ? 'Нуух' : 'Харах'; $('lShow').setAttribute('aria-pressed', on);
+  });
+  function logout(silent) {
+    const t = session && session.access_token; keep(null);
+    if (t) fetch(SUPA.url + '/auth/v1/logout', { method: 'POST', headers: { apikey: SUPA.key, Authorization: 'Bearer ' + t } }).catch(() => {});
+    if (!silent) { closeDialogs(); show('vLogin'); $('lErr').textContent = ''; }
+  }
+  $('logout').addEventListener('click', () => logout(false));
+
+  // ---- Хэсгүүд (таб) ----
+  const TABS = ['products', 'brands', 'shop', 'theme'];
+  function openTab(id) {
+    if (!TABS.includes(id)) id = 'products';
+    for (const t of TABS) {
+      $(t).hidden = t !== id;
+      $('t-' + t).setAttribute('aria-selected', String(t === id)); $('t-' + t).tabIndex = t === id ? 0 : -1;
+    }
+    if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
+  }
+  const tablist = document.querySelector('[role="tablist"]');
+  tablist.addEventListener('click', e => { const b = e.target.closest('[role="tab"]'); if (b) openTab(b.getAttribute('aria-controls')); });
+  tablist.addEventListener('keydown', e => {
+    const i = TABS.findIndex(t => $('t-' + t).getAttribute('aria-selected') === 'true');
+    const j = e.key === 'ArrowRight' ? (i + 1) % TABS.length : e.key === 'ArrowLeft' ? (i + TABS.length - 1) % TABS.length : -1;
+    if (j < 0) return;
+    e.preventDefault(); openTab(TABS[j]); $('t-' + TABS[j]).focus();
+  });
+
+  // ---- Бараа: жагсаалт, үлдэгдэл, дараалал ----
+  function shownProducts() {
+    const q = $('pSearch').value.trim().toLowerCase(), b = $('pBrand').value;
+    return PRODUCTS.filter(p => (!b || p.brand === b) && (!q || (p.name + ' ' + p.brand + ' ' + p.category).toLowerCase().includes(q)));
+  }
+  function summary() {
+    const units = PRODUCTS.reduce((a, p) => a + (isNum(p.stock) ? +p.stock : 0), 0);
+    const out = PRODUCTS.filter(p => isNum(p.stock) && +p.stock === 0).length, hid = PRODUCTS.filter(p => !p.visible).length;
+    $('pSum').textContent = PRODUCTS.length + ' бараа · агуулахад ' + units + ' ширхэг' + (out ? ' · дууссан ' + out : '') + (hid ? ' · нуусан ' + hid : '');
+  }
+  const stockOut = s => { const t = String(s ?? '').trim(); return isNum(t) ? +t + ' ш' : /захиал/i.test(t) ? 'Захиалгаар' : 'Утсаар'; };
+  const stockCls = s => isNum(s) ? (+s > 0 ? 'ok' : 'no') : 'ask';
+  function renderProducts() {
+    const names = [...new Set([...BRANDS.map(b => b.name), ...PRODUCTS.map(p => p.brand)].filter(Boolean))];
+    const sel = $('pBrand'), cur = names.includes(sel.value) ? sel.value : '';
+    sel.innerHTML = '<option value="">Бүх брэнд</option>' + names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+    sel.value = cur;
+    const list = shownProducts(), filtered = list.length !== PRODUCTS.length;
+    summary();
+    $('pList').innerHTML = list.length ? list.map((p, i) => `<li class="item${p.visible ? '' : ' off'}" data-id="${p.id}">
+      <div class="thumb" data-act="edit">${p.image ? `<img src="${esc(imgUrl(p.image))}" alt="" loading="lazy" decoding="async">` : '<span aria-hidden="true">🔭</span>'}</div>
+      <div class="info" data-act="edit"><b>${esc(p.name)}</b><span class="sub">${esc(p.brand)} · ${esc(p.category)}</span>
+        <span class="sub">${esc(money(p.price) || 'Үнэ: утсаар лавлана')}${p.visible ? '' : ' · <em class="badge">Нуусан</em>'}</span></div>
+      <div class="ctl">
+        <div class="stepper" role="group" aria-label="${esc(p.name)} — үлдэгдэл">
+          <button type="button" data-act="minus" aria-label="Нэгээр хасах"${isNum(p.stock) && +p.stock > 0 ? '' : ' disabled'}>−</button>
+          <output class="${stockCls(p.stock)}">${esc(stockOut(p.stock))}</output>
+          <button type="button" data-act="plus" aria-label="Нэгээр нэмэх">+</button>
+        </div>
+        <div class="acts">
+          <button class="ic" type="button" data-act="up" aria-label="Дээш зөөх"${i ? '' : ' disabled'}>↑</button>
+          <button class="ic" type="button" data-act="down" aria-label="Доош зөөх"${i < list.length - 1 ? '' : ' disabled'}>↓</button>
+          <button class="btn sm" type="button" data-act="edit">Засах</button>
+        </div>
+      </div>
+    </li>`).join('') : `<li class="empty">${filtered ? 'Хайлтад тохирох бараа алга.' : 'Бараа алга — «+ Бараа нэмэх»-ийг дарна уу.'}</li>`;
+  }
+  $('pSearch').addEventListener('input', renderProducts);
+  $('pBrand').addEventListener('change', renderProducts);
+  $('pAdd').addEventListener('click', () => openProduct(null));
+  $('pList').addEventListener('click', e => {
+    const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+    const li = el.closest('[data-id]'); const p = li && PRODUCTS.find(x => String(x.id) === li.dataset.id); if (!p) return;
+    const act = el.dataset.act;
+    if (act === 'plus' || act === 'minus') bump(p, act === 'plus' ? 1 : -1);
+    else if (act === 'up' || act === 'down') move(PRODUCTS, 'kh_products', p, act === 'up' ? -1 : 1, shownProducts(), renderProducts, $('pList'), act);
+    else openProduct(p);
+  });
+  // Үлдэгдэл: товч дарах бүрд шууд харагдана, сүүлийн дарснаас 0.6 секунд хүлээгээд нэг удаа хадгална
+  const stockTimers = new Map();
+  function bump(p, d) {
+    const next = isNum(p.stock) ? Math.max(0, +p.stock + d) : d > 0 ? 1 : null;
+    if (next === null) return;
+    if (!('was' in p)) p.was = p.stock;
+    p.stock = String(next); paintStock(p);
+    clearTimeout(stockTimers.get(p.id));
+    stockTimers.set(p.id, setTimeout(async () => {
+      stockTimers.delete(p.id);
+      const was = p.was; delete p.was;
+      try {
+        const row = await save('kh_products', { stock: p.stock }, p.id);
+        if (!stockTimers.has(p.id)) { p.updated_at = row.updated_at; }
+        toast('Үлдэгдэл хадгалагдлаа ✓ ' + p.name + ': ' + stockOut(p.stock));
+      } catch (e) { if (!stockTimers.has(p.id)) { p.stock = was; paintStock(p); } oops(e); }
+    }, 600));
+  }
+  function paintStock(p) {
+    const li = $('pList').querySelector(`[data-id="${p.id}"]`); summary(); if (!li) return;
+    const out = li.querySelector('output'); out.textContent = stockOut(p.stock); out.className = stockCls(p.stock);
+    li.querySelector('[data-act="minus"]').disabled = !(isNum(p.stock) && +p.stock > 0);
+  }
+  // Дараалал: харагдаж буй жагсаалтын хөрштэйгөө байраа солино
+  async function move(all, table, item, dir, shown, rerender, box, act) {
+    const i = shown.indexOf(item), other = shown[i + dir]; if (!other) return;
+    const a = item.sort, b = other.sort;
+    item.sort = a === b ? b + dir : b; other.sort = a;
+    all.sort(bySort); rerender();
+    const again = box.querySelector(`[data-id="${item.id}"] [data-act="${act}"]`);
+    if (again && !again.disabled) again.focus({ preventScroll: true });
+    try { await Promise.all([save(table, { sort: item.sort }, item.id), save(table, { sort: other.sort }, other.id)]); toast('Дараалал хадгалагдлаа ✓'); }
+    catch (e) { item.sort = a; other.sort = b; all.sort(bySort); rerender(); oops(e); }
+  }
+
+  // ---- Бараа нэмэх, засах цонх ----
+  let editing = null, newImage = null, dropImage = false, blobUrl = '';
+  function setRows(box, data, cols) {
+    box.innerHTML = '';
+    (data.length ? data : [cols === 1 ? [''] : ['', '']]).forEach(r => addRow(box, cols, r));
+  }
+  function addRow(box, cols, r = []) {
+    const div = document.createElement('div'); div.className = 'mrow';
+    div.innerHTML = (cols === 1
+      ? `<input aria-label="Үзүүлэлт" placeholder="Жишээ: 2–16× томруулалт" value="${esc(r[0])}">`
+      : `<input aria-label="Нэр" placeholder="Нэр (жишээ: Жин)" value="${esc(r[0])}"><input aria-label="Утга" placeholder="Утга (жишээ: 1.05 кг)" value="${esc(r[1])}">`)
+      + '<button class="ic" type="button" data-rm aria-label="Мөр хасах">×</button>';
+    box.append(div);
+    return div;
+  }
+  for (const [box, add, cols] of [['dpSpecs', 'dpSpecAdd', 1], ['dpDetails', 'dpDetAdd', 2]]) {
+    $(box).addEventListener('click', e => { if (e.target.closest('[data-rm]')) e.target.closest('.mrow').remove(); });
+    $(add).addEventListener('click', () => addRow($(box), cols).querySelector('input').focus());
+  }
+  const readRows = box => [...$(box).querySelectorAll('.mrow')].map(r => [...r.querySelectorAll('input')].map(i => i.value.trim()));
+  function preview(src, note, size) {
+    $('dpPreview').innerHTML = src
+      ? `<img src="${esc(src)}" alt="Барааны зураг">` + (size ? `<span class="sz">${Math.max(1, Math.round(size / 1024))} КБ</span>` : '')
+      : `<span>${esc(note || 'Зураггүй — сайтад дүрс зураг харагдана')}</span>`;
+    $('dpNoImg').hidden = !src;
+  }
+  const priceView = () => { $('dpPriceView').textContent = 'Сайтад: ' + (money($('dpPrice').value) || '«Үнийг утсаар лавлана»'); };
+  $('dpPrice').addEventListener('input', priceView);
+  $('dpNum').addEventListener('input', () => { document.querySelector('input[name="st"][value="n"]').checked = true; });
+  function openProduct(p) {
+    editing = p; newImage = null; dropImage = false;
+    $('dpTitle').textContent = p ? 'Бараа засах' : 'Шинэ бараа';
+    const names = [...new Set([...BRANDS.map(b => b.name), p && p.brand].filter(Boolean))];
+    $('dpBrand').innerHTML = names.length ? names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('') : '<option value="">— Эхлээд брэнд нэмнэ үү —</option>';
+    $('dpBrand').value = p ? p.brand : names[0] || '';
+    $('cats').innerHTML = [...new Set(PRODUCTS.map(x => x.category).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join('');
+    $('dpName').value = p ? p.name : ''; $('dpCat').value = p ? p.category : '';
+    const st = p ? String(p.stock ?? '').trim() : '';
+    document.querySelector(`input[name="st"][value="${isNum(st) ? 'n' : /захиал/i.test(st) ? 'order' : 'ask'}"]`).checked = true;
+    $('dpNum').value = isNum(st) ? String(+st) : '';
+    $('dpPrice').value = p ? digits(p.price) : ''; priceView();
+    $('dpWty').value = p ? p.warranty || '' : '';
+    setRows($('dpSpecs'), p ? p.specs.map(s => [s]) : [], 1);
+    setRows($('dpDetails'), p ? p.details : [], 2);
+    $('dpVisible').checked = p ? p.visible !== false : true;
+    preview(p && p.image ? imgUrl(p.image) : '');
+    $('dpDel').hidden = !p; unarm($('dpDel'));
+    $('dpErr').textContent = '';
+    $('dProduct').showModal(); $('dProduct').querySelector('.dbody').scrollTop = 0;
+  }
+  $('dpFile').addEventListener('change', async () => {
+    const f = $('dpFile').files[0]; $('dpFile').value = ''; if (!f) return;
+    $('dpErr').textContent = ''; preview('', 'Зургийг бэлдэж байна…');
+    try {
+      newImage = await shrink(f); dropImage = false;
+      if (blobUrl) URL.revokeObjectURL(blobUrl);
+      blobUrl = URL.createObjectURL(newImage); preview(blobUrl, '', newImage.size);
+    } catch (err) {
+      console.warn(err); newImage = null;
+      preview(editing && editing.image && !dropImage ? imgUrl(editing.image) : '');
+      $('dpErr').textContent = err.message === 'big' ? 'Зураг хэт том байна — өөр зураг сонгоно уу.' : 'Энэ зургийг уншиж чадсангүй. JPG эсвэл PNG зураг сонгоно уу.';
+    }
+  });
+  $('dpNoImg').addEventListener('click', () => { newImage = null; dropImage = true; preview(''); });
+  $('fProduct').addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = $('dpName').value.trim(), category = $('dpCat').value.trim(), brand = $('dpBrand').value.trim();
+    const mode = document.querySelector('input[name="st"]:checked').value, num = $('dpNum').value.trim();
+    const bad = !brand ? 'Брэнд сонгоно уу (эхлээд «Брэнд» хэсэгт нэмнэ).' : !name ? 'Барааны нэрийг бичнэ үү.'
+      : !category ? 'Ангиллыг бичнэ үү (жишээ: Буун дуран).' : mode === 'n' && !/^\d+$/.test(num) ? 'Үлдэгдлийн тоог бичнэ үү (0 ба түүнээс дээш).' : '';
+    if (bad) { $('dpErr').textContent = bad; return; }
+    const row = { brand, name, category, price: digits($('dpPrice').value), warranty: $('dpWty').value.trim(), visible: $('dpVisible').checked,
+      stock: mode === 'n' ? String(+num) : mode === 'order' ? 'захиалгаар' : '',
+      specs: readRows('dpSpecs').map(r => r[0]).filter(Boolean), details: readRows('dpDetails').filter(([k, v]) => k && v) };
+    const p = editing, old = p && p.image;
+    if (!p) row.sort = PRODUCTS.length ? Math.min(...PRODUCTS.map(x => x.sort)) - 10 : 10; // шинэ бараа хамгийн дээр
+    busy($('dpSave'), true, 'Хадгалж байна…'); $('dpErr').textContent = '';
+    let uploaded = '';
+    try {
+      if (newImage) { uploaded = await upload(newImage); row.image = uploaded; }
+      else if (dropImage) row.image = '';
+      const saved = await save('kh_products', row, p ? p.id : null);
+      const clean = { ...saved, specs: saved.specs || [], details: Array.isArray(saved.details) ? saved.details : [] };
+      if (p) Object.assign(p, clean); else PRODUCTS.push(clean);
+      PRODUCTS.sort(bySort);
+      if ((newImage || dropImage) && old) dropFile(old); // хуучин зургийг сангаас цэвэрлэнэ
+      $('dProduct').close(); renderProducts(); toast(p ? 'Хадгалагдлаа ✓' : 'Бараа нэмэгдлээ ✓');
+    } catch (err) {
+      if (uploaded) dropFile(uploaded); // бараа хадгалагдаагүй бол шинэ зургийг ч үлдээхгүй
+      if (err.auth) return oops(err);
+      console.warn(err); $('dpErr').textContent = errText(err);
+    } finally { busy($('dpSave'), false); }
+  });
+  $('dpDel').addEventListener('click', () => twoStep($('dpDel'), async () => {
+    const p = editing; busy($('dpDel'), true, 'Устгаж байна…');
+    try {
+      await remove('kh_products', p.id);
+      PRODUCTS = PRODUCTS.filter(x => x !== p); dropFile(p.image);
+      $('dProduct').close(); renderProducts(); toast('Устгагдлаа: ' + p.name);
+    } catch (err) { if (err.auth) return oops(err); $('dpErr').textContent = errText(err); }
+    finally { busy($('dpDel'), false); }
+  }));
+
+  // ---- Зураг: 760×475-д багтааж WebP (~60 КБ) болгоно. WebP хийж чаддаггүй хөтөчид JPEG (цагаан дэвсгэртэй). ----
+  const webpOK = (() => { try { const c = document.createElement('canvas'); c.width = c.height = 1; return c.toDataURL('image/webp').startsWith('data:image/webp'); } catch (e) { return false; } })();
+  async function decode(file) {
+    if (window.createImageBitmap) { try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { /* доорх замаар */ } }
+    const url = URL.createObjectURL(file);
+    try { return await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => no(fail('decode')); im.src = url; }); }
+    finally { URL.revokeObjectURL(url); }
+  }
+  async function shrink(file) {
+    const src = await decode(file), W = src.width, H = src.height;
+    if (!W || !H) throw fail('decode');
+    const type = webpOK ? 'image/webp' : 'image/jpeg';
+    let scale = Math.min(1, IMG_W / W, IMG_H / H), best = null;
+    for (let pass = 0; pass < 4; pass++, scale *= 0.8) {
+      const w = Math.max(1, Math.round(W * scale)), h = Math.max(1, Math.round(H * scale));
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d');
+      if (!webpOK) { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); }
+      g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, w, h);
+      for (const q of [0.82, 0.72, 0.62]) {
+        const b = await new Promise(ok => c.toBlob(ok, type, q));
+        if (!b) continue;
+        if (!best || b.size < best.size) best = b;
+        if (b.size <= IMG_MAX) return b;
+      }
+    }
+    if (best && best.size < 900 * 1024) return best; // 60 КБ-д багтаагүй ч сангийн 1 МБ хязгаараас бага
+    throw fail('big');
+  }
+  async function upload(blob) {
+    const path = 'products/' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) + (blob.type === 'image/webp' ? '.webp' : '.jpg');
+    await api('/storage/v1/object/' + BUCKET + '/' + path, { method: 'POST', body: blob, type: blob.type,
+      headers: { 'x-upsert': 'false', 'cache-control': 'max-age=31536000' } });
+    return SUPA.url + '/storage/v1/object/public/' + BUCKET + '/' + path;
+  }
+  function dropFile(url) {
+    const pre = SUPA.url + '/storage/v1/object/public/' + BUCKET + '/';
+    if (!url || !url.startsWith(pre)) return; // сайттай хамт ирсэн зураг (img/…) — хөндөхгүй
+    api('/storage/v1/object/' + BUCKET + '/' + url.slice(pre.length), { method: 'DELETE' }).catch(e => console.warn('Хуучин зураг устгагдсангүй', e));
+  }
+
+  // ---- Брэнд ----
+  function renderBrands() {
+    $('bList').innerHTML = BRANDS.length ? BRANDS.map((b, i) => {
+      const n = PRODUCTS.filter(p => p.brand === b.name).length;
+      return `<li class="item brand${b.visible ? '' : ' off'}" data-id="${b.id}">
+        <div class="info" data-act="edit"><b>${esc(b.name)}</b><span class="sub">${esc(b.note || '—')}</span>
+          <span class="sub">${b.warranty ? 'Баталгаа ' + esc(b.warranty) : 'Баталгаа заагаагүй'} · ${n} бараа${b.visible ? '' : ' · <em class="badge">Нуусан</em>'}</span></div>
+        <div class="ctl"><div class="acts">
+          <button class="ic" type="button" data-act="up" aria-label="Дээш зөөх"${i ? '' : ' disabled'}>↑</button>
+          <button class="ic" type="button" data-act="down" aria-label="Доош зөөх"${i < BRANDS.length - 1 ? '' : ' disabled'}>↓</button>
+          <button class="btn sm" type="button" data-act="edit">Засах</button>
+        </div></div>
+      </li>`;
+    }).join('') : '<li class="empty">Брэнд алга — «+ Брэнд нэмэх»-ийг дарна уу.</li>';
+  }
+  $('bAdd').addEventListener('click', () => openBrand(null));
+  $('bList').addEventListener('click', e => {
+    const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+    const li = el.closest('[data-id]'); const b = li && BRANDS.find(x => String(x.id) === li.dataset.id); if (!b) return;
+    const act = el.dataset.act;
+    if (act === 'up' || act === 'down') move(BRANDS, 'kh_brands', b, act === 'up' ? -1 : 1, BRANDS.slice(), renderBrands, $('bList'), act);
+    else openBrand(b);
+  });
+  let editingBrand = null;
+  function openBrand(b) {
+    editingBrand = b;
+    $('dbTitle').textContent = b ? 'Брэнд засах' : 'Шинэ брэнд';
+    $('dbName').value = b ? b.name : ''; $('dbNote').value = b ? b.note : ''; $('dbWty').value = b ? b.warranty : '';
+    $('dbVisible').checked = b ? b.visible !== false : true;
+    $('dbDel').hidden = !b; unarm($('dbDel')); $('dbErr').textContent = '';
+    $('dBrand').showModal();
+  }
+  $('fBrand').addEventListener('submit', async e => {
+    e.preventDefault();
+    const b = editingBrand, name = $('dbName').value.trim();
+    if (!name) { $('dbErr').textContent = 'Брэндийн нэрийг бичнэ үү.'; return; }
+    if (BRANDS.some(x => x !== b && x.name.toLowerCase() === name.toLowerCase())) { $('dbErr').textContent = 'Ийм нэртэй брэнд аль хэдийн байна.'; return; }
+    const row = { name, note: $('dbNote').value.trim(), warranty: $('dbWty').value.trim(), visible: $('dbVisible').checked };
+    if (!b) row.sort = BRANDS.length ? Math.max(...BRANDS.map(x => x.sort)) + 10 : 10;
+    const oldName = b && b.name;
+    busy($('dbSave'), true, 'Хадгалж байна…'); $('dbErr').textContent = '';
+    try {
+      const saved = await save('kh_brands', row, b ? b.id : null);
+      if (b) Object.assign(b, saved); else BRANDS.push(saved);
+      if (b && oldName !== name) { // нэр солигдвол тухайн брэндийн бараанууд дагаж шилжинэ
+        const moved = await api(rest('kh_products', 'brand=eq.' + encodeURIComponent(oldName)), { method: 'PATCH', body: { brand: name }, prefer: 'return=representation' });
+        for (const r of moved || []) { const p = PRODUCTS.find(x => x.id === r.id); if (p) p.brand = r.brand; }
+      }
+      BRANDS.sort(bySort); $('dBrand').close(); renderBrands(); renderProducts(); toast(b ? 'Хадгалагдлаа ✓' : 'Брэнд нэмэгдлээ ✓');
+    } catch (err) { if (err.auth) return oops(err); console.warn(err); $('dbErr').textContent = errText(err); }
+    finally { busy($('dbSave'), false); }
+  });
+  $('dbDel').addEventListener('click', () => {
+    const b = editingBrand, n = PRODUCTS.filter(p => p.brand === b.name).length;
+    if (n) { $('dbErr').textContent = `Энэ брэндтэй ${n} бараа байна. Эхлээд тэдгээрийг өөр брэнд рүү шилжүүлэх эсвэл устгана уу. Түр нуух бол «Сайтад харуулах»-ын чагтыг авна уу.`; return; }
+    twoStep($('dbDel'), async () => {
+      busy($('dbDel'), true, 'Устгаж байна…');
+      try { await remove('kh_brands', b.id); BRANDS = BRANDS.filter(x => x !== b); $('dBrand').close(); renderBrands(); renderProducts(); toast('Устгагдлаа: ' + b.name); }
+      catch (err) { if (err.auth) return oops(err); $('dbErr').textContent = errText(err); }
+      finally { busy($('dbDel'), false); }
+    });
+  });
+
+  // ---- Дэлгүүрийн мэдээлэл, нууц үг ----
+  async function saveSettings(patch) {
+    const res = await api(rest('kh_settings'), { method: 'POST', body: { id: 1, ...patch }, prefer: 'resolution=merge-duplicates,return=representation' });
+    if (!Array.isArray(res) || !res.length) throw fail('rls', { status: 403 });
+    SETTINGS = res[0];
+  }
+  function fillShop() {
+    $('sPhone').value = SETTINGS.phone || ''; $('sAddr').value = SETTINGS.address || ''; $('sHours').value = SETTINGS.hours || '';
+    $('sMap').value = SETTINGS.map_url || ''; $('sEmail').value = SETTINGS.email || '';
+  }
+  $('fShop').addEventListener('submit', async e => {
+    e.preventDefault();
+    let phone = digits($('sPhone').value); if (phone.length === 11 && phone.startsWith('976')) phone = phone.slice(3);
+    const map = $('sMap').value.trim(), email = $('sEmail').value.trim();
+    const bad = phone.length !== 8 ? 'Утасны дугаар 8 оронтой байна.' : map && !/^https:\/\/\S+$/i.test(map) ? 'Газрын зургийн холбоос https://-ээр эхэлнэ.'
+      : email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Имэйл буруу байна.' : '';
+    $('sErr').textContent = bad; if (bad) return;
+    busy($('sSave'), true, 'Хадгалж байна…');
+    try {
+      await saveSettings({ phone, address: $('sAddr').value.trim(), hours: $('sHours').value.trim(), map_url: map, email });
+      fillShop(); toast('Дэлгүүрийн мэдээлэл хадгалагдлаа ✓');
+    } catch (err) { oops(err); }
+    finally { busy($('sSave'), false); }
+  });
+  $('fPass').addEventListener('submit', async e => {
+    e.preventDefault();
+    const a = $('nPass').value, b = $('nPass2').value;
+    const bad = a.length < 8 ? 'Нууц үг дор хаяж 8 тэмдэгттэй байна.' : a !== b ? 'Хоёр нууц үг таарахгүй байна.' : '';
+    $('nErr').textContent = bad; if (bad) return;
+    busy($('nSave'), true, 'Сольж байна…');
+    try { await authCall('user', { password: a }, await token(), 'PUT'); $('fPass').reset(); toast('Нууц үг солигдлоо ✓'); }
+    catch (err) {
+      if (err.auth) return oops(err);
+      $('nErr').textContent = err.code === 'same_password' ? 'Шинэ нууц үг хуучинтайгаа ижил байна.'
+        : err.code === 'weak_password' ? 'Нууц үг хэт энгийн байна — уртасгаж, үсэг, тоо хольж бичнэ үү.'
+        : err.code === 'reauthentication_needed' ? 'Аюулгүй байдлын үүднээс гараад дахин нэвтэрсний дараа солино уу.' : errText(err);
+    } finally { busy($('nSave'), false); }
+  });
+
+  // ---- Өнгө ----
+  function renderThemes() {
+    const cur = SETTINGS.theme || 'a';
+    $('themes').innerHTML = THEMES.map(t => `<article class="theme${t.id === cur ? ' cur' : ''}">
+      <div class="mini ${t.id}" aria-hidden="true" style="--tbg:${t.bg};--tbar:${t.bar};--tcard:${t.card};--tink:${t.ink};--tline:${t.line};--tbtn:${t.btn};--tbtnink:${t.btnInk}">
+        <div class="mbar"><img src="../img/logo.webp" alt=""${t.id === 'c' ? ' class="plate"' : ''}><i></i></div>
+        <div class="mhero"><b></b><b class="s"></b><span class="mbtn">Залгах</span></div>
+        <div class="mcards"><span></span><span></span><span></span></div>
+      </div>
+      <div class="tinfo"><h3>${esc(t.name)}${t.id === cur ? ' <em class="badge ok">✓ Одоогийнх</em>' : ''}</h3><p>${esc(t.text)}</p>
+        <div class="row"><a class="btn sm" href="../?theme=${t.id}" target="_blank" rel="noopener">Урьдчилан харах ↗</a>
+          ${t.id === cur ? '' : `<button class="btn primary sm" type="button" data-theme="${t.id}">Сонгох</button>`}</div></div>
+    </article>`).join('');
+  }
+  $('themes').addEventListener('click', async e => {
+    const btn = e.target.closest('button[data-theme]'); if (!btn) return;
+    busy(btn, true, 'Хадгалж байна…');
+    try { await saveSettings({ theme: btn.dataset.theme }); renderThemes(); toast('Сайтын өнгө солигдлоо ✓ Сайтаа дахин ачаалахад харагдана.'); }
+    catch (err) { busy(btn, false); oops(err); }
+  });
+
+  // ---- Цонхнууд ----
+  function closeDialogs() { for (const d of document.querySelectorAll('dialog[open]')) d.close(); }
+  for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', e => { if (e.target.closest('[data-close]')) d.close(); });
+  $('dProduct').addEventListener('close', () => { newImage = null; if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = ''; } });
+
+  // ---- Эхлэл ----
+  (async () => {
+    if (!SUPA.url || !SUPA.key) return show('vSetup');
+    if (!session) return show('vLogin');
+    try { await enter(); }
+    catch (e) {
+      console.warn(e); if (!e.net) keep(null);
+      show('vLogin'); $('lErr').textContent = e.net ? errText(e) : e.notAdmin ? loginErr(e) : '';
+    }
+  })();
+})();
+</script>
+</body>
+</html>
