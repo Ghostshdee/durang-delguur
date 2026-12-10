@@ -35,7 +35,7 @@ Pulsar тепловизор, GPO буун дурангийн каталог са
    дүүрсэн бол зочны тоолуурын төсөлд ч ажиллуулж болно (`kh_` угтвар холилдохгүй).
 2. SQL Editor → New query → `supabase/khangai.sql`-ийг бүтнээр нь буулгаад → Run («Success»). Дахин ажиллуулахад аюулгүй.
 3. Authentication → Users → Add user → Create new user: имэйл, нууц үг, **Auto Confirm User ✓**.
-4. SQL Editor → шинэ query → `khangai.sql`-ийн төгсгөлийн 3 мөрийг (9-р алхам) өөрийн имэйлээр ажиллуулна — доор имэйл гарвал болсон.
+4. SQL Editor → шинэ query → `khangai.sql`-ийн төгсгөлийн 3 мөрийг (9-р алхам) урд талын «--»-гүйгээр хуулж, өөрийн имэйлээр сольж ажиллуулна — доор имэйл гарвал болсон.
 5. Authentication → Sign In / Providers → **Allow new users to sign up — унтраана** (зөвхөн админ нэвтэрнэ).
 6. Project URL ба **Publishable key** (`sb_publishable_…`)-г `index.html`-ийн `CONFIG.supabase`, `admin/index.html`-ийн `SUPA`-д
    тавина (хоёулаа ижил). Secret / service_role түлхүүрийг ХЭЗЭЭ Ч сайтад, чатад тавихгүй.
@@ -44,5 +44,5 @@ Pulsar тепловизор, GPO буун дурангийн каталог са
 Эзэнд шилжүүлэхдээ: 3–4-р алхмаар эзнийг нэмж, хаанхыг `delete from public.kh_admins where email = '…';`-ээр хасна.
 Нуусан бараа нууц биш — сайтаас далдлагдана, гэхдээ өмнө нь зочны хөтөчид хадгалагдсан хуулбар, зургийн холбоос үлдэж болно.
 Үнэгүй төсөл 7 хоног огт хандалтгүй бол түр унтдаг — сайтын зочин бүр өгөгдөл уншдаг тул энгийн үед асуудалгүй.
-Тест (локал, git-д ордоггүй): `.design/admin-test/` — `node test.cjs` (дуураймал Supabase + Chrome, 63 шалгалт),
+Тест (локал, git-д ордоггүй): `.design/admin-test/` — `node test.cjs` (дуураймал Supabase + Chrome, 65 шалгалт),
 `sqltest.mjs` (PGlite дээр SQL ба RLS, 53 шалгалт; эхлээд `npm i @electric-sql/pglite`).
