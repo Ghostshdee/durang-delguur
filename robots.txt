@@ -1,0 +1,7 @@
+# Khangai Outdoor — хайлтын системд (Google, Bing) зориулсан дүрэм
+# /admin/-ийг энд хаахгүй: хуудас дотроо noindex-тэй тул Google уншаад хайлтад оруулахгүй
+User-agent: *
+Disallow: /supabase/
+Disallow: /README.md
+
+Sitemap: https://khangaioutdoor.mn/sitemap.xml
