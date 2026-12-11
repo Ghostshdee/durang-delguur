@@ -22,6 +22,11 @@ create table if not exists public.kh_settings (
   email text not null default '',
   updated_at timestamptz not null default now()
 );
+-- Сайтын бичвэр (админы «Бичвэр» хэсэг): анхны үгнээс өөрчилсөн нь л хадгалагдана — {"hero.title": "…", "why": [{"title": "…", "text": "…"}]}.
+-- 12-11-нд нэмсэн: өмнө үүсгэсэн хүснэгтэд ч аюулгүй нэмэгдэнэ, байгаа өгөгдлийг хөндөхгүй.
+alter table public.kh_settings add column if not exists texts jsonb not null default '{}'::jsonb;
+alter table public.kh_settings drop constraint if exists kh_settings_texts_check;
+alter table public.kh_settings add constraint kh_settings_texts_check check (jsonb_typeof(texts) = 'object' and length(texts::text) <= 60000);
 
 -- 3) Брэнд
 create table if not exists public.kh_brands (
@@ -127,7 +132,7 @@ create policy kh_images_guard on storage.objects as restrictive for all to anon,
   with check (bucket_id is distinct from 'kh-images' or public.kh_is_admin());
 
 -- 8) Эхний өгөгдөл — сайтын одоогийн бараа, брэнд (хүснэгт хоосон үед л нэмнэ)
-insert into public.kh_settings (id, phone) values (1, '72010163') on conflict (id) do nothing;
+insert into public.kh_settings (id, phone) values (1, '99399887') on conflict (id) do nothing;
 
 insert into public.kh_brands (name, note, warranty, sort)
 select * from (values

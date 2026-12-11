@@ -18,17 +18,21 @@
 <meta name="theme-color" content="#f4f6f7">
 <script>/* Өнгө — эхний зурагдалтаас өмнө (анивчихгүй): ?theme=b — урьдчилан харах, эс бөгөөс админаас сүүлд хадгалсан */
 try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('kh-theme');if(t==='b'||t==='c'){document.documentElement.dataset.theme=t;if(t==='c')document.querySelector('meta[name="theme-color"]').content='#06121d'}}catch(e){}</script>
+<link rel="preconnect" href="https://ieqdibokshyjfqvkbqyo.supabase.co" crossorigin>
+<script>/* Эзэн админаас зассан бичвэр ирэх хүртэл нүүр хэсгийг далд барина (хуучин үг анивчиж солигдохгүй); 1.5 секундээс удахгүй */
+document.documentElement.classList.add('wait');setTimeout(function(){document.documentElement.classList.remove('wait')},1500)</script>
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="canonical" href="https://khangaioutdoor.mn/">
 <script>
-/* ===== Бүх агуулга энд. Агуулга солиход зөвхөн CONFIG-ийг засна. ===== */
+/* ===== Бүх агуулга энд. Эзэн үг, өгүүлбэрийг админы «Бичвэр» хэсгээс солино (kh_settings.texts) — энд байгаа нь анхны үг.
+   hero, ui, why, steps, delivery-ийн анхны үгийг өөрчилбөл admin/index.html-ийн TEXTS-д ижилхэн засна. ===== */
 const CONFIG = {
   demo: false, // true үед дээд талд «Жишээ хувилбар» тууз гарна (12-10 хааны хүсэлтээр авав)
   shop: {
     name: 'Khangai Outdoor', // 12-10 эзний логоноос
     logo: 'img/logo.webp', // эзний лого — хоосон бол дээд хэсэгт нэрийг бичвэрээр харуулна
-    phone: '72010163',
+    phone: '99399887', // 12-11 эзний хүсэлтээр (өмнө нь 7201-0163)
     address: '', // хоосон бол «Утсаар лавлана уу» — эзэн админаас оруулна
     hours: '',
     mapUrl: '', // Google Maps-ийн холбоос — дэлгүүрээс авна
@@ -36,12 +40,14 @@ const CONFIG = {
   },
   hero: {
     eyebrow: 'Pulsar · GPO',
-    title: 'Харанхуйд ч ангаа тод харна', // сүүлийн 2 үг дулааны өнгөөр гэрэлтэнэ
-    text: 'Pulsar тепловизор, Германы GPO буун дуран, бинокль, ажиглалтын дуран — нэг дороос. Үлдэгдлийг эндээс хараад утсаар захиалж, дэлгүүрээс ирж аваарай.',
+    title: 'Хязгаараас цааш хар', // сүүлийн 2 үг тод өнгөөр гэрэлтэнэ
+    text: 'Дэлхийн шилдэг оптик технологи, байгаль ажиглалт, аяллын тоног төхөөрөмжийг нэг дороос.',
+    image: '', // хоосон бол дурангийн хөдөлгөөнт дүрс; эзэн админаас өөрийн зургийг тавьж болно
   },
   ui: {
     call: 'Залгаж захиалах', callShort: 'Залгах', browse: 'Бараа үзэх', askBack: 'Ирэх эсэхийг асуух',
     productsTitle: 'Бараа', onlyStock: 'Зөвхөн байгаа бараа', all: 'Бүгд', empty: 'Энэ шүүлтүүрт бараа алга.',
+    countUnit: 'бараа', stockYes: 'Байгаа', stockUnit: 'ш', stockNo: 'Дууссан', stockOrder: 'Захиалгаар', stockAsk: 'Утсаар лавлах',
     askPrice: 'Үнийг утсаар лавлана', whyTitle: 'Яагаад бид', stepsTitle: 'Хэрхэн авах вэ',
     warranty: 'Баталгаа', warrantyTitle: 'Баталгаат хугацаа',
     more: 'Дэлгэрэнгүй үзүүлэлт', specSource: 'Үзүүлэлтийг үйлдвэрлэгчийн албан ёсны сайтаас авав.',
@@ -92,11 +98,11 @@ const CONFIG = {
         ['Шил', 'ED, 7 линзтэй окуляр'], ['Усны хамгаалалтын зэрэг', 'IPX5, азотоор дүүргэсэн'], ['Их бие', 'Магнийн хайлш'], ['Урт', '315 мм'], ['Жин', '1301 г']] },
   ],
   why: [
-    { title: 'GPO-ийн албан ёсны борлуулагч', text: 'Германы GPO брэндийн буун дуран, дурангуудыг албан ёсны эрхтэйгээр зардаг.' },
-    { title: 'Pulsar — албан ёсны нийлүүлэлт', text: 'Pulsar тепловизорыг албан ёсны борлуулагчаас нийлүүлдэг.' },
-    { title: 'Ирж үзээд авна', text: 'Дэлгүүр дээр бараагаа биеэр үзэж, шалгаад авна.' },
-    // stock: true — аль нэг бараанд үлдэгдлийн тоо орсон үед л харагдана (хоосон үед худал амлалт болохгүй)
-    { title: 'Үлдэгдэл үргэлж шинэ', text: 'Байгаа барааг энэ сайтаас шууд харна — эзэн нь өөрөө шинэчилдэг.', stock: true },
+    // Эзний өөрийнх нь бичвэр (12-11)
+    { title: 'GPO – Албан ёсны борлуулагч', text: 'Германы German Precision Optics (GPO) брэндийн Монгол Улс дахь албан ёсны борлуулагч.' },
+    { title: 'PULSAR – Баталгаат нийлүүлэлт', text: 'Pulsar брэндийн бүтээгдэхүүнийг албан ёсны борлуулагчаас нийлүүлдэг.' },
+    { title: 'Биечлэн үзэж, сонгох боломж', text: 'Та бүтээгдэхүүнтэй биечлэн танилцаж, чанар болон ажиллагааг шалган сонголтоо хийх боломжтой.' },
+    { title: 'Барааны нөөцийн мэдээлэл', text: 'Барааны бэлэн байдал, нөөцийн мэдээллийг тогтмол шинэчилж, хэрэглэгчдэд хүргэнэ.' },
   ],
   steps: [
     { title: 'Сонгоно', text: 'Жагсаалтаас үлдэгдэлтэй барааг сонгоно.' },
@@ -114,6 +120,7 @@ const CONFIG = {
   --heat:linear-gradient(90deg,#b4232a,#e03131 55%,#ff6b6b);--heat-ink:linear-gradient(90deg,#9b1c23,#c92a2a 55%,#e03131);--fire:linear-gradient(90deg,#b02525,#c92a2a 55%,#d63333);
   --font:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}
+[hidden]{display:none!important} /* админаас хоосолсон бичвэр, хэсэг огт зай эзлэхгүй */
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased;padding-bottom:84px}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(244,246,247,.5),rgba(244,246,247,.5)),url("img/camo-snow.svg");background-size:auto,480px 480px}
@@ -144,14 +151,17 @@ nav a:hover::after{transform:scaleX(1)}
 .btn-ghost:hover{border-color:var(--hot)}
 .bar .btn{min-height:42px;padding:0 16px}
 .hero{position:relative;padding:56px 0 40px}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;transition:opacity .3s}
+.wait .hero-grid{opacity:0}
 .eyebrow{display:inline-block;font-weight:800;letter-spacing:.22em;font-size:13px;color:#9b1c23;border:1px solid #e3c4c6;border-radius:999px;padding:6px 14px;background:rgba(201,42,42,.07)}
-h1{font-size:clamp(38px,6.4vw,72px);line-height:1.02;letter-spacing:-.025em;margin:18px 0 16px;font-weight:900}
+h1{font-size:clamp(38px,6.4vw,72px);line-height:1.02;text-wrap:balance;letter-spacing:-.025em;margin:18px 0 16px;font-weight:900}
 h1 .glow{background:var(--heat-ink);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s ease-in-out infinite}
 @keyframes flow{50%{background-position:100% 0}}
 .lead{color:var(--muted);font-size:18px;max-width:34em;margin:0 0 26px}
+.lead,.why p,.step p,#visitNote,#delivery{white-space:pre-line} /* админд Enter дарсан газар сайтад ч шинэ мөр */
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .scope{width:100%;max-width:460px;justify-self:center;filter:drop-shadow(0 24px 40px rgba(26,36,44,.25));touch-action:pan-y}
+.hero-img{display:block;justify-self:center;width:min(100%,calc(480px*var(--r,1)));height:auto;border-radius:20px} /* эзний өөрийн зураг (дурангийн дүрсний оронд): өндөр нь 480px-ээс хэтрэхгүй, --r — өргөн/өндөр */
 .scene{transition:transform .45s var(--ease)}
 .scope:not(.aim) .scene{animation:sway 9s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:translate(0,0)}50%{transform:translate(9px,-4px)}}
@@ -190,7 +200,9 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0;letter-spacing:-.02em
 .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px} /* absolute — өндөр зураг 16:10 хайрцгийг сунгахгүй */
 /* Бодит зураг (тунгалаг дэвсгэртэй): цайвар талбай дээр, доор нь зөөлөн сүүдэр */
 .art.photo{background:radial-gradient(60% 62% at 50% 52%,#ffffff,#f1f4f6 70%,#e4e9ed)}
-.art.photo img{padding:34px 20px 14px;filter:drop-shadow(0 10px 12px rgba(40,20,50,.22));transition:transform .35s var(--ease)}
+.art.photo img{padding:46px 20px 14px;filter:drop-shadow(0 10px 12px rgba(40,20,50,.22));transition:transform .35s var(--ease)}
+/* Админаас орсон зураг цагаан дэвсгэртэй байж болно — хавтангийн өнгөнд уусгаж, цагаан дөрвөлжин харагдуулахгүй */
+.art.up img{mix-blend-mode:multiply;filter:none}
 .card:hover .art.photo img{transform:translate(var(--px),var(--py)) scale(1.04)}
 /* «Дэлгэрэнгүй үзүүлэлт» — <details>, JS-гүй */
 .more{border-top:1px dashed var(--line);padding-top:4px}
@@ -201,6 +213,7 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0;letter-spacing:-.02em
 .more dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:4px 0 0;font-size:14px}
 .more dt{color:var(--muted)}
 .more dd{margin:0;font-weight:600}
+.more .one{grid-column:1/-1;color:var(--ink);font-weight:500} /* нэг бичвэрээр бичсэн мөр — бүтэн өргөнөөр */
 .more .src{margin:10px 0 2px;color:var(--muted);font-size:12px}
 .tag{position:absolute;top:12px;left:12px;font-size:13px;font-weight:900;letter-spacing:.06em;padding:5px 10px;border-radius:8px;background:#1a242c;color:#fff;border:1px solid #1a242c}
 .body{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px;flex:1}
@@ -238,8 +251,10 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0;letter-spacing:-.02em
 .wty-list div{display:flex;flex-direction:column-reverse}
 .wty-list dt{color:var(--muted);font-size:14px;font-weight:800;letter-spacing:.06em}
 .wty-list dd{margin:0;font-size:32px;line-height:1.1;font-weight:900;background:var(--heat-ink);-webkit-background-clip:text;background-clip:text;color:transparent}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wty-list dd.long{font-size:20px;line-height:1.25} /* эзэн «Үйлдвэрлэгчийн 10 жилийн баталгаа» гэх мэт урт бичсэн үед */
+.steps{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:16px}
 .visit{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.visit.one{grid-template-columns:1fr}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
 .panel dl{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;margin:16px 0 22px}
 .panel dt{color:var(--muted)}
@@ -254,8 +269,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 /* Гүйлгэхэд дараалан гарч ирэх (хөдөлгөөн багасгасан бол шууд харагдана) */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease var(--d,0ms),transform .6s var(--ease) var(--d,0ms)}
 .reveal.in{opacity:1;transform:none}
-@media (min-width:900px){.callbar{display:none}body{padding-bottom:0}.bar{height:76px}.logo img{height:62px}section[id]{scroll-margin-top:84px}}
-@media (max-width:899px){.hero-grid{grid-template-columns:1fr}.scope{max-width:340px;order:-1;margin-bottom:-6px}.grid{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:repeat(2,1fr)}.visit{grid-template-columns:1fr}nav{display:none}.bar .btn{margin-left:auto}}
+@media (min-width:900px){.chips{flex-wrap:wrap}.callbar{display:none}body{padding-bottom:0}.bar{height:76px}.logo img{height:62px}section[id]{scroll-margin-top:84px}}
+@media (max-width:899px){.hero-grid{grid-template-columns:1fr}.scope{max-width:340px;order:-1;margin-bottom:-6px}.hero-img{order:-1;width:min(100%,calc(46vh*var(--r,1)))}.grid{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:repeat(2,1fr)}.visit{grid-template-columns:1fr}nav{display:none}.bar .btn{margin-left:auto}}
 @media (max-width:599px){.wrap{padding:0 16px}.hero{padding:28px 0 24px}.grid,.steps{grid-template-columns:1fr}.why{grid-template-columns:1fr}.wty-list{margin-left:0;flex-basis:100%}.lead{font-size:17px}section{padding:48px 0}.bar .btn span.num{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 /* ===== Өнгөний сонголт (админаас): a — дээрх «Цасан камуфляж», b — «Khangai» (логоны хар хөх + улбар шар), c — «Шөнө» (бараан) =====
@@ -360,6 +375,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
         </g>
         <circle cx="200" cy="200" r="3.2" fill="#ff4f8b"><animate attributeName="opacity" values="1;.35;1" dur="2.4s" repeatCount="indefinite"/></circle>
       </svg>
+      <img class="hero-img" id="heroImg" alt="" decoding="async" hidden>
     </div>
   </section>
 
@@ -382,7 +398,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </div>
   </section>
 
-  <section>
+  <section id="stepsSec">
     <div class="wrap">
       <div class="sec-head reveal"><h2 id="stepsTitle"></h2></div>
       <div class="steps" id="steps"></div>
@@ -390,13 +406,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </section>
 
   <section id="hayag">
-    <div class="wrap visit">
+    <div class="wrap visit" id="visitGrid">
       <div class="panel reveal">
         <h2 id="visitTitle"></h2>
         <dl><dt id="lAddr"></dt><dd id="addr"></dd><dt id="lHours"></dt><dd id="hours"></dd><dt id="lPhone"></dt><dd id="phoneInfo"></dd></dl>
         <div class="cta"><a class="btn btn-hot" id="callVisit"><span aria-hidden="true">📞</span><span id="callVisitText"></span></a><a class="btn btn-ghost" id="mapBtn" target="_blank" rel="noopener"></a></div>
       </div>
-      <div class="panel reveal" style="--d:120ms"><p class="note"><span aria-hidden="true">📍</span><span id="delivery"></span></p><p class="sub" id="visitNote"></p></div>
+      <div class="panel reveal" style="--d:120ms" id="visitSide"><p class="note"><span aria-hidden="true">📍</span><span id="delivery"></span></p><p class="sub" id="visitNote"></p></div>
     </div>
   </section>
 </main>
@@ -418,25 +434,61 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 (() => {
   const C = CONFIG, U = C.ui, $ = id => document.getElementById(id);
   let tel = '', phone = ''; // дугаарыг applyShop() тохируулна (CONFIG эсвэл админ)
+  let shop = C.shop, ready = false; // дэлгүүрийн одоогийн мэдээлэл; ready — бараа ачаалагдсан эсэх
+  let ALL = [], brand = '', cat = ''; // бараа ба сонгосон шүүлтүүр ('' — бүгд)
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;      // хөдөлгөөн багасгасан хэрэглэгч
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;    // хулганатай төхөөрөмж
 
-  // ---- Бичвэр, холбоос (бүгд CONFIG-оос) ----
+  // ---- Бичвэр: CONFIG-ийн анхны үг; эзэн админы «Бичвэр» хэсэгт өөрчилсөн бол түүгээр. Хоосон бичвэр сайтад гарахгүй. ----
+  const set = (id, text) => { const el = $(id); el.textContent = text; el.hidden = !text; };
+  const last = {}, fill = (id, html) => { if (last[id] !== html) $(id).innerHTML = last[id] = html; }; // ижил бол дахин зурахгүй — анивчихгүй
+  const item = (title, text) => (title ? `<h3>${esc(title)}</h3>` : '') + (text ? `<p>${esc(text)}</p>` : '');
   if (C.demo) { $('demo').hidden = false; $('demo').textContent = U.demoNote; }
-  const set = (id, text) => { $(id).textContent = text; };
-  set('shopName', C.shop.name); set('eyebrow', C.hero.eyebrow); set('heroText', C.hero.text);
   if (C.shop.logo) document.querySelector('.logo').innerHTML = `<img src="${esc(C.shop.logo)}" alt="${esc(C.shop.name)}" width="330" height="168">`; // эзний лого — нэр нь alt-д
-  const words = C.hero.title.split(' ');
-  $('heroTitle').innerHTML = esc(words.slice(0, -2).join(' ')) + ' <span class="glow">' + esc(words.slice(-2).join(' ')) + '</span>';
-  set('navBaraa', U.productsTitle); set('navWhy', U.whyTitle); set('navVisit', U.address);
-  set('callHeroText', U.call); set('browse', U.browse); set('productsTitle', U.productsTitle); set('onlyStockText', U.onlyStock);
-  set('whyTitle', U.whyTitle); set('stepsTitle', U.stepsTitle); set('visitTitle', U.visitTitle); set('visitNote', U.visitNote);
-  set('lAddr', U.address); set('lHours', U.hours); set('lPhone', U.phone); set('callVisitText', U.callShort); set('callBarText', U.callShort); set('mapBtn', U.map);
-  set('delivery', C.delivery);
+  else set('shopName', C.shop.name);
+  const BASE = JSON.parse(JSON.stringify({ hero: C.hero, ui: C.ui, name: C.shop.name, delivery: C.delivery, why: C.why, steps: C.steps }));
+  // Нүүр зураг: эзэн оруулсан бол түүнийг, эс бөгөөс (эсвэл ачаалагдахгүй бол) дурангийн дүрсийг харуулна
+  let brokenPic = '';
+  function showHero() {
+    const pic = /^https?:\/\//i.test(C.hero.image) && C.hero.image !== brokenPic ? C.hero.image : '', img = $('heroImg');
+    img.hidden = !pic; $('scope').toggleAttribute('hidden', !!pic); img.alt = C.hero.title;
+    if (!pic || img.getAttribute('src') === pic) return;
+    const size = pic.match(/-(\d+)x(\d+)\.\w+$/);
+    if (size) { img.width = size[1]; img.height = size[2]; img.style.setProperty('--r', size[1] / size[2]); }
+    img.src = pic;
+  }
+  $('heroImg').onerror = () => { brokenPic = C.hero.image; showHero(); };
+  function applyTexts(t) {
+    t = t && typeof t === 'object' ? t : {};
+    const str = (k, d) => typeof t[k] === 'string' ? t[k] : d;
+    const list = (k, d) => Array.isArray(t[k]) ? t[k].filter(x => x && (x.title || x.text)) : d;
+    for (const k in BASE.hero) C.hero[k] = str('hero.' + k, BASE.hero[k]);
+    for (const k in BASE.ui) U[k] = str('ui.' + k, BASE.ui[k]);
+    C.shop.name = str('shop.name', BASE.name); C.delivery = str('delivery', BASE.delivery);
+    C.why = list('why', BASE.why); C.steps = list('steps', BASE.steps);
+
+    const words = C.hero.title.trim().split(/\s+/);
+    set('eyebrow', C.hero.eyebrow); set('heroText', C.hero.text);
+    $('heroTitle').innerHTML = esc(words.slice(0, -2).join(' ')) + ' <span class="glow">' + esc(words.slice(-2).join(' ')) + '</span>';
+    showHero();
+
+    set('navBaraa', U.productsTitle); set('navWhy', U.whyTitle); set('navVisit', U.address);
+    set('callHeroText', U.call); set('browse', U.browse); set('productsTitle', U.productsTitle); set('onlyStockText', U.onlyStock);
+    set('whyTitle', U.whyTitle); set('stepsTitle', U.stepsTitle); set('visitTitle', U.visitTitle); set('visitNote', U.visitNote);
+    set('lAddr', U.address); set('lHours', U.hours); set('lPhone', U.phone); set('callVisitText', U.callShort); set('callBarText', U.callShort); set('mapBtn', U.map);
+    set('delivery', C.delivery); $('delivery').parentElement.hidden = !C.delivery;
+    $('visitSide').hidden = !C.delivery && !U.visitNote; $('visitGrid').classList.toggle('one', $('visitSide').hidden);
+    const n = C.steps.length;
+    fill('steps', C.steps.map((x, i) => `<div class="step reveal" style="--d:${i * 90}ms"><span class="dot">${i + 1}</span>${item(x.title, x.text)}</div>`).join(''));
+    $('steps').style.setProperty('--n', n === 4 ? 2 : Math.min(n, 3) || 1); $('stepsSec').hidden = !n;
+    set('footNote', U.countNote);
+    applyShop(shop); applyBrands(C.brands); if (ready) render();
+  }
   // ---- Дэлгүүрийн мэдээлэл: эхлээд CONFIG, админ тохируулсан бол Supabase-аас дахин (applyData) ----
   const normPhone = s => { let d = String(s || '').replace(/\D/g, ''); if (d.length === 11 && d.startsWith('976')) d = d.slice(3); return d; };
   function applyShop(s) {
+    shop = s;
     const num = normPhone(s.phone) || normPhone(C.shop.phone);
     tel = 'tel:+976' + num; phone = num.replace(/^(\d{4})(\d{4})$/, '$1-$2');
     for (const id of ['callTop', 'callHero', 'callVisit', 'callBar']) $(id).href = tel;
@@ -445,29 +497,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     const map = $('mapBtn');
     if (/^https:\/\//i.test(s.mapUrl || '')) { map.href = s.mapUrl; map.removeAttribute('aria-disabled'); map.style.opacity = ''; }
     else { map.removeAttribute('href'); map.setAttribute('aria-disabled', 'true'); map.style.opacity = .45; }
-    set('foot', '© ' + new Date().getFullYear() + ' ' + C.shop.name + ' · ' + C.delivery);
+    set('foot', '© ' + new Date().getFullYear() + ' ' + C.shop.name + (C.delivery ? ' · ' + C.delivery : ''));
     set('footPhone', U.phone + ': ' + phone + (s.email ? ' · ' + s.email : ''));
   }
   // ---- Брэнд: эхний дэлгэцийн хавтан + «Яагаад бид»-ийн эхэнд баталгааны өргөн самбар ----
   const shield = '<svg aria-hidden="true"><use href="#i-shield"/></svg>';
-  let stockShown = false; // үлдэгдлийн тоо орсон эсэх (applyData тохируулна)
+  const wtyLabel = w => /баталгаа/i.test(w) ? '' : U.warranty + ' '; // эзэн «3 жилийн баталгаа» гэж бичсэн бол «Баталгаа» гэсэн үгийг давтахгүй
   function applyBrands(list) {
     C.brands = list;
-    $('brands').innerHTML = list.map(b => `<div class="brand-chip"><b>${esc(b.name)}</b><span>${esc(b.note)}</span>${b.warranty ? `<em>${esc(U.warranty)} ${esc(b.warranty)}</em>` : ''}</div>`).join('');
+    fill('brands', list.map(b => `<div class="brand-chip"><b>${esc(b.name)}</b><span>${esc(b.note)}</span>${b.warranty ? `<em>${esc(wtyLabel(b.warranty) + b.warranty)}</em>` : ''}</div>`).join(''));
     const wty = list.filter(b => b.warranty);
-    $('why').innerHTML = (wty.length ? `<div class="wide reveal"><span class="dot">${shield}</span><h3>${esc(U.warrantyTitle)}</h3>`
-        + `<dl class="wty-list">${wty.map(b => `<div><dt>${esc(b.name)}</dt><dd>${esc(b.warranty)}</dd></div>`).join('')}</dl></div>` : '')
-      + C.why.filter(w => !w.stock || stockShown).map((w, i) => `<div class="reveal" style="--d:${i * 90}ms"><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p></div>`).join('');
-    $('why').style.setProperty('--n', C.why.filter(w => !w.stock || stockShown).length);
+    fill('why', (wty.length ? `<div class="wide reveal"><span class="dot">${shield}</span><h3>${esc(U.warrantyTitle)}</h3>`
+        + `<dl class="wty-list">${wty.map(b => `<div><dt>${esc(b.name)}</dt><dd${b.warranty.length > 12 ? ' class="long"' : ''}>${esc(b.warranty)}</dd></div>`).join('')}</dl></div>` : '')
+      + C.why.map((w, i) => `<div class="reveal" style="--d:${i * 90}ms">${item(w.title, w.text)}</div>`).join(''));
+    const n = C.why.length;
+    $('why').style.setProperty('--n', n > 4 && n % 4 ? 3 : Math.min(n, 4) || 1);
+    $('yagaad').hidden = $('navWhy').hidden = !wty.length && !n;
   }
-  applyShop(C.shop); applyBrands(C.brands);
-  $('steps').innerHTML = C.steps.map((s, i) => `<div class="step reveal" style="--d:${i * 90}ms"><span class="dot">${i + 1}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('');
-  set('footNote', U.countNote);
 
   // ---- Гүйлгэхэд дараалан гарч ирэх ----
   const io = calm || !('IntersectionObserver' in window) ? null : new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   const reveal = root => root.querySelectorAll('.reveal:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in'));
-  reveal(document);
   addEventListener('scroll', () => $('hdr').classList.toggle('scrolled', scrollY > 8), { passive: true });
 
   // ---- Дуран: хулганаар «онилно» (хөдөлгөөнгүй үед зөөлөн найгана) ----
@@ -521,33 +571,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     || (C.brands.find(b => b.name.toLowerCase() === String(p.brand || '').trim().toLowerCase()) || {}).warranty || '';
   function stockInfo(s) {
     const t = String(s ?? '').trim();
-    if (/^\d+$/.test(t)) return +t > 0 ? { cls: 'ok', text: 'Байгаа · ' + t + ' ш', has: true } : { cls: 'no', text: 'Дууссан', has: false };
-    if (/захиал/i.test(t)) return { cls: 'wait', text: 'Захиалгаар', has: false };
-    return { cls: 'ask', text: 'Утсаар лавлах', has: false };
+    if (/^\d+$/.test(t)) return +t > 0 ? { cls: 'ok', text: U.stockYes + ' · ' + t + ' ' + U.stockUnit, has: true } : { cls: 'no', text: U.stockNo, has: false };
+    if (/захиал/i.test(t)) return { cls: 'wait', text: U.stockOrder, has: false };
+    return { cls: 'ask', text: U.stockAsk, has: false };
   }
-  let ALL = [], brand = U.all, cat = U.all;
   function chips(el, values, current, setter) {
-    el.innerHTML = [U.all, ...values].map(v => `<button class="chip" type="button" aria-pressed="${v === current}">${esc(v)}</button>`).join('');
-    el.querySelectorAll('.chip').forEach((b, i) => b.onclick = () => { setter(i ? values[i - 1] : U.all); render(); });
+    el.innerHTML = ['', ...values].map(v => `<button class="chip" type="button" aria-pressed="${v === current}">${esc(v || U.all)}</button>`).join('');
+    el.querySelectorAll('.chip').forEach((b, i) => b.onclick = () => { setter(i ? values[i - 1] : ''); render(); });
   }
   function render() {
-    chips($('brandChips'), [...new Set(ALL.map(p => p.brand))], brand, v => brand = v);
-    chips($('catChips'), [...new Set(ALL.map(p => p.category))], cat, v => cat = v);
+    chips($('brandChips'), [...new Set(ALL.map(p => p.brand).filter(Boolean))], brand, v => brand = v);
+    chips($('catChips'), [...new Set(ALL.map(p => p.category).filter(Boolean))], cat, v => cat = v);
     const only = $('onlyStock').checked;
-    const list = ALL.filter(p => (brand === U.all || p.brand === brand) && (cat === U.all || p.category === cat) && (!only || stockInfo(p.stock).has));
-    $('count').textContent = list.length + ' бараа';
+    const list = ALL.filter(p => (!brand || p.brand === brand) && (!cat || p.category === cat) && (!only || stockInfo(p.stock).has));
+    $('count').textContent = list.length + ' ' + U.countUnit;
     $('grid').innerHTML = list.length ? list.map((p, i) => {
       const st = stockInfo(p.stock), price = priceText(p), wty = warrantyOf(p);
       const art = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.brand + ' ' + p.name)}" loading="lazy" decoding="async">` : `<svg aria-hidden="true"><use href="#i-${esc(p.icon || iconFor(p.category))}"/></svg>`;
       const det = Array.isArray(p.details) ? p.details : [];
-      const more = det.length ? `<details class="more"><summary>${esc(U.more)}</summary><dl>${det.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="src">${esc(U.specSource)}</p></details>` : '';
+      const more = det.length ? `<details class="more"><summary>${esc(U.more)}</summary><dl>${det.map(([k, v]) => k && v ? `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>` : `<dt class="one">${esc(k || v)}</dt>`).join('')}</dl>${U.specSource ? `<p class="src">${esc(U.specSource)}</p>` : ''}</details>` : '';
       return `<article class="card reveal${st.cls === 'no' ? ' out' : ''}" style="--d:${(i % 3) * 80}ms">
-        <div class="art${p.image ? ' photo' : ''}">${art}<span class="tag">${esc(p.brand)}</span></div>
+        <div class="art${p.image ? ' photo' : ''}${/^https?:/i.test(p.image) ? ' up' : ''}">${art}<span class="tag">${esc(p.brand)}</span></div>
         <div class="body"><p class="cat">${esc(p.category)}</p><h3>${esc(p.name)}</h3>
           <ul class="specs">${p.specs.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
-          ${wty ? `<p class="wty">${shield}${esc(U.warranty)} <b>${esc(wty)}</b></p>` : ''}
+          ${wty ? `<p class="wty">${shield}${esc(wtyLabel(wty))}<b>${esc(wty)}</b></p>` : ''}
           ${more}
-          <div class="meta"><span class="price${price ? '' : ' ask'}">${price || esc(U.askPrice)}</span><span class="stock ${st.cls}">${st.text}</span></div>
+          <div class="meta"><span class="price${price ? '' : ' ask'}">${price || esc(U.askPrice)}</span><span class="stock ${st.cls}">${esc(st.text)}</span></div>
           <a class="btn ${st.cls === 'no' ? 'btn-ghost' : 'btn-hot'}" href="${tel}"><span aria-hidden="true">📞</span>${esc(st.cls === 'no' ? U.askBack : U.call)}</a></div>
       </article>`;
     }).join('') : `<p class="empty">${esc(U.empty)}</p>`;
@@ -579,6 +628,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   }
   // ---- Supabase: эзэн админаас засдаг өгөгдөл. Холбогдохгүй бол сүүлийн хадгалсан хуулбар, эс бөгөөс CONFIG ----
   const SB = C.supabase || {}, CACHE = 'kh-data-v1';
+  const readCache = () => { try { const c = JSON.parse(localStorage.getItem(CACHE) || 'null'); return c && Array.isArray(c.products) ? c : null; } catch (e) { return null; } };
   const sbGet = path => fetch(SB.url + '/rest/v1/' + path, { headers: { apikey: SB.key }, cache: 'no-store' })
     .then(r => { if (!r.ok) throw Error(r.status); return r.json(); });
   async function loadData() {
@@ -588,25 +638,33 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
           sbGet('kh_brands?select=name,note,warranty&visible=is.true&order=sort.asc,id.asc'),
           sbGet('kh_products?select=*&visible=is.true&order=sort.asc,id.asc')]);
         const s = st[0] || {};
-        const d = { theme: s.theme, brands, shop: { phone: s.phone, address: s.address, hours: s.hours, mapUrl: s.map_url, email: s.email },
+        const d = { theme: s.theme, texts: s.texts || {}, brands, shop: { phone: s.phone, address: s.address, hours: s.hours, mapUrl: s.map_url, email: s.email },
           products: products.map(p => ({ brand: p.brand, name: p.name, category: p.category, specs: p.specs || [], price: p.price, stock: p.stock,
             image: p.image, warranty: p.warranty, details: Array.isArray(p.details) ? p.details : [], icon: iconFor(p.category) })) };
         try { localStorage.setItem(CACHE, JSON.stringify(d)); } catch (e) {}
         return d;
       } catch (e) {
         console.warn('Supabase уншигдсангүй — сүүлийн хадгалсан хуулбарыг харууллаа', e);
-        try { const c = JSON.parse(localStorage.getItem(CACHE) || 'null'); if (c && Array.isArray(c.products)) return c; } catch (e2) {}
+        const c = readCache(); if (c) return c;
       }
     }
     return { products: await loadProducts() };
   }
   function applyData(d) {
     if (d.theme) applyTheme(d.theme);
-    if (d.shop) applyShop(d.shop);
-    stockShown = d.products.some(p => /^\d+$/.test(String(p.stock ?? '').trim()));
-    applyBrands(d.brands || C.brands);
-    ALL = d.products; render(); reveal(document);
+    ALL = d.products; ready = true;
+    start(d);
   }
+  // Дэлгүүр, брэнд, бичвэрийг зурна (бараа ачаалагдсан бол applyTexts дотроо түүнийг ч зурна)
+  function start(d) {
+    if (d.shop) shop = d.shop;
+    if (d.brands) C.brands = d.brands;
+    applyTexts(d.texts); reveal(document);
+    document.documentElement.classList.remove('wait');
+  }
+  // Өмнө нь орж байсан зочинд хадгалсан хуулбараас шууд харуулна; анхны зочинд эзний өгөгдөл ирэхийг (1.5 секунд хүртэл) хүлээнэ
+  const cached = SB.url && SB.key ? readCache() : null;
+  if (cached || !SB.url) start(cached || {}); else { applyTexts(); reveal(document); }
   loadData().then(applyData);
 })();
 </script>
