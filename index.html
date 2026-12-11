@@ -53,6 +53,9 @@ const CONFIG = {
     more: 'Дэлгэрэнгүй үзүүлэлт', specSource: 'Үзүүлэлтийг үйлдвэрлэгчийн албан ёсны сайтаас авав.',
     visitTitle: 'Дэлгүүр дээр ирж аваарай', visitNote: 'Утсаар захиалсан бараагаа тохирсон цагтаа ирж аваарай.',
     address: 'Хаяг', hours: 'Цаг', phone: 'Утас', map: 'Газрын зураг', askInfo: 'Утсаар лавлана уу',
+    // Хажуугийн цэс (12-12, эзний хүсэлтээр): хайлт, ангилал, брэнд-загвар
+    menuTitle: 'Ангиллаар үзэх', menuSearch: 'Бараа, ангилал, брэнд хайх', menuBrands: 'Брэнд, загвар', menuModels: 'Бүх загвар',
+    menuAllIn: 'Бүгдийг үзэх', menuAll: 'Бүх бүтээгдэхүүн', menuNone: 'Ийм бараа олдсонгүй. Өөр үгээр хайж үзээрэй, эсвэл залгаж асуугаарай.',
     countNote: 'Сайтыг хэдэн хүн үзснийг нэргүйгээр тоолдог — нэр, утас хадгалдаггүй.',
     demoNote: 'Жишээ хувилбар — нэр, бараа, үнэ, үлдэгдэл, хаягийг дэлгүүрийн бодит мэдээллээр солино.',
   },
@@ -119,6 +122,7 @@ const CONFIG = {
 :root{color-scheme:light;--bg:#f4f6f7;--bg2:#e9edf0;--card:#ffffff;--line:#d7dee3;--ink:#1a242c;--muted:#55636e;
   --rose:#ff4f8b;--hot:#c92a2a;--sun:#ffc947;--hot-ink:#b4232a;--sun-ink:#8a5a00;--ok:#0f7b55;--no:#c53030;--wait:#a24a06;
   --heat:linear-gradient(90deg,#b4232a,#e03131 55%,#ff6b6b);--heat-ink:linear-gradient(90deg,#9b1c23,#c92a2a 55%,#e03131);--fire:linear-gradient(90deg,#b02525,#c92a2a 55%,#d63333);
+  --edge:#74828e; /* оролтын нүд, цэсний товчны хүрээ — дэвсгэртэй 3:1-ээс дээш */
   --font:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}
 [hidden]{display:none!important} /* админаас хоосолсон бичвэр, хэсэг огт зай эзлэхгүй */
@@ -275,7 +279,78 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 @media (max-width:899px){.hero-grid{grid-template-columns:1fr}.scope{max-width:340px;order:-1;margin-bottom:-6px}.hero-img{order:-1;width:min(100%,calc(46vh*var(--r,1)))}.wide .hero-img{width:calc(100% + 40px);margin:-56px -20px -30px;max-height:56vh;object-fit:cover;border-radius:0;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)} /* хэвтээ зураг утсанд дэлгэцийн бүтэн өргөнөөр, доод зах нь дэвсгэртэй уусна */
  .grid{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:repeat(2,1fr)}.visit{grid-template-columns:1fr}nav{display:none}.bar .btn{margin-left:auto}}
 @media (max-width:599px){.wrap{padding:0 16px}.hero{padding:28px 0 24px}.wide .hero-img{width:calc(100% + 32px);margin:-28px -16px -30px}.grid,.steps{grid-template-columns:1fr}.why{grid-template-columns:1fr}.wty-list{margin-left:0;flex-basis:100%}.lead{font-size:17px}section{padding:48px 0}.bar .btn span.num{display:none}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+/* ===== Хажуугийн цэс (12-12, эзний хүсэлтээр): хайлт, ангилал, брэнд-загвар. Доторхыг drawMenu() барааны жагсаалтаас угсарна ===== */
+.menu-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:44px;height:44px;padding:0;border:1.5px solid var(--edge);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:border-color .2s}
+.menu-btn svg{width:22px;height:22px}
+.menu-btn span{display:none}
+.find{display:flex;align-items:center;gap:12px;flex:1 1 300px;max-width:440px;min-height:50px;padding:0 16px;border:1.5px solid var(--edge);border-radius:14px;background:var(--card);color:var(--muted);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s}
+.find svg{flex:none;width:20px;height:20px}
+.menu-btn:hover,.find:hover{border-color:var(--hot)}
+.picked{display:flex;flex-wrap:wrap;gap:8px}
+.picked .chip{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.picked .chip::after{content:"×";font-size:20px;line-height:1;font-weight:400}
+.empty .btn{margin-top:14px}
+.card{scroll-margin-top:84px}
+.card.hit{animation:hit 2.6s var(--ease)}
+@keyframes hit{0%,65%{box-shadow:0 0 0 3px var(--hot),0 18px 40px rgba(26,36,44,.2)}}
+html.menu-open{overflow:hidden;scrollbar-gutter:stable}
+.menu{position:fixed;inset:0 auto 0 0;z-index:60;width:min(92vw,400px);max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:var(--bg);color:var(--ink);box-shadow:24px 0 60px rgba(0,0,0,.3);transform:translateX(-102%);transition:transform .3s var(--ease);transition:transform .3s var(--ease),overlay .3s allow-discrete,display .3s allow-discrete}
+.menu[open]{transform:none}
+.menu:not([open]){display:none}
+@starting-style{.menu[open]{transform:translateX(-102%)}}
+.menu::backdrop{background:rgba(4,12,20,0);transition:background .3s}
+.menu[open]::backdrop{background:rgba(4,12,20,.55)}
+@starting-style{.menu[open]::backdrop{background:rgba(4,12,20,0)}}
+.menu-in{display:flex;flex-direction:column;height:100%}
+.menu-head{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 10px 6px 18px}
+.menu-head h2{flex:1;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.menu-x{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.menu-x:hover{background:var(--bg2)}
+.menu-x svg{width:22px;height:22px}
+.menu-find{position:relative;margin:4px 16px 12px}
+.menu-find svg{position:absolute;left:14px;top:15px;width:20px;height:20px;color:var(--muted);pointer-events:none}
+.menu-find input{width:100%;height:50px;padding:0 12px 0 44px;border:1.5px solid var(--edge);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none} /* 16px — iOS томруулж үсрэхгүй */
+.menu-find input::placeholder{color:var(--muted);opacity:1}
+@media (max-width:359px){.menu-find input::placeholder{font-size:14px}} /* 320px-д бүтэн багтана */
+.menu-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 18px;border-top:1px solid var(--line)}
+.mcat{border-bottom:1px solid var(--line)}
+.mcat summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 2px;cursor:pointer;list-style:none;font-weight:700;line-height:1.3}
+.mcat summary::-webkit-details-marker{display:none}
+.mcat summary i,.mchip i{font-style:normal;font-weight:600;color:var(--muted)}
+.mcat summary i{margin-left:auto;font-size:14px}
+.mcat summary::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.mcat[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.mcat>:last-child{margin-bottom:10px}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:6px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.mrow:hover,.mall:hover{background:var(--card)}
+.mrow .pic{flex:none;display:grid;place-items:center;width:64px;height:46px;border-radius:9px;background:linear-gradient(#fff,#e6ecf0);overflow:hidden}
+.mrow img{width:100%;height:100%;object-fit:contain;padding:3px;mix-blend-mode:multiply}
+.mrow svg{width:92%;height:92%}
+.mrow b{display:block;font-size:15px;line-height:1.25}
+.mrow small{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:2px;color:var(--muted);font-size:14px}
+.mrow em{font-style:normal;font-weight:700}
+.mrow .ok{color:var(--ok)}.mrow .no{color:var(--no)}.mrow .wait{color:var(--wait)}
+.mall{display:flex;align-items:center;width:100%;min-height:44px;padding:0 6px;border:0;border-radius:10px;background:none;color:var(--hot-ink);font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.msub{margin:20px 0 6px;font-size:14px;font-weight:800;color:var(--muted)}
+.mbrand{padding:4px 0 14px;border-bottom:1px solid var(--line)}
+.mbrand>button{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-height:44px;padding:8px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.mbrand>button b{font-size:16px;letter-spacing:.04em}
+.mbrand>button span{color:var(--hot-ink);font-size:14px;font-weight:700}
+.mchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.mchip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.mchip:hover{border-color:var(--hot)}
+.mnone{margin:12px 0;color:var(--muted)}
+.menu-foot{padding:8px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg2)}
+.mlinks{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:8px}
+.mlinks a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;padding:4px;border-radius:10px;color:var(--muted);font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none}
+.mlinks a:hover{color:var(--ink);background:var(--card)}
+.mlinks svg{width:22px;height:22px;color:var(--hot-ink)}
+.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mbtns .btn{min-height:48px;padding:6px 10px;font-size:14px;line-height:1.2;text-align:center}
+.menu.finding .menu-foot{display:none} /* хайж байхад үр дүнд илүү зай */
+@media (min-width:900px){.mlinks{display:none}.card{scroll-margin-top:96px}}
+@media (min-width:1024px){.menu-btn{padding:0 16px 0 12px}.menu-btn span{display:inline}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.menu::backdrop{transition:none}}
 /* ===== Өнгөний сонголт (админаас): a — дээрх «Цасан камуфляж», b — «Khangai» (логоны хар хөх + улбар шар), c — «Шөнө» (бараан) =====
    Цагаан дээр улбар шар бичвэр/товчинд бараан хувилбар (#b54300 / #c24800) — WCAG AA ≥ 4.5:1. Шөнөд товчны бичвэр хар хөх (5.0:1+). */
 :root[data-theme="b"]{--ink:#001d33;--hot:#e05500;--hot-ink:#b54300;
@@ -289,7 +364,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 [data-theme="b"] .why>.wide{background:radial-gradient(520px 180px at 0 0,rgba(254,97,1,.07),transparent 70%),var(--card)}
 [data-theme="b"] .tag{background:#001d33;border-color:#001d33}
 :root[data-theme="c"]{color-scheme:dark;--bg:#06121d;--bg2:#0b1d2d;--card:#0e2233;--line:#1f3b53;--ink:#e8f1f8;--muted:#a3b8ca;
-  --hot:#ff7a1a;--hot-ink:#ff9a52;--sun-ink:#ffc947;--ok:#6ee7a8;--no:#ff8f85;--wait:#ffcf66;
+  --hot:#ff7a1a;--hot-ink:#ff9a52;--sun-ink:#ffc947;--ok:#6ee7a8;--no:#ff8f85;--wait:#ffcf66;--edge:#56789a;
   --heat:linear-gradient(90deg,#fe6101,#ff8a3d 55%,#ffb070);--heat-ink:linear-gradient(90deg,#ff7a1a,#ff9d52 55%,#ffc08a);
   --fire:linear-gradient(90deg,#f05a00,#fe6101 55%,#ff7a1a)}
 [data-theme="c"] body::before{background:radial-gradient(900px 600px at 75% -10%,rgba(254,97,1,.13),transparent 60%),radial-gradient(700px 500px at 0 100%,rgba(30,90,140,.18),transparent 60%);background-size:auto}
@@ -319,6 +394,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <div class="demo" id="demo" hidden></div>
 <header id="hdr">
   <div class="wrap bar">
+    <button class="menu-btn" id="menuBtn" type="button" aria-haspopup="dialog" aria-controls="menu"><svg aria-hidden="true"><use href="#i-menu"/></svg><span id="menuBtnText"></span></button>
     <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#150f24" stroke="url(#gHeatH)" stroke-width="3"/><path d="M16 4v24M4 16h24" stroke="#ffc947" stroke-width="1.4"/><circle cx="16" cy="16" r="2.2" fill="#ff4f8b"/></svg><span id="shopName"></span></a>
     <nav aria-label="Үндсэн цэс"><a href="#baraa" id="navBaraa"></a><a href="#yagaad" id="navWhy"></a><a href="#hayag" id="navVisit"></a></nav>
     <a class="btn btn-hot" id="callTop"><span aria-hidden="true">📞</span><span class="num" id="phoneTop"></span></a>
@@ -384,8 +460,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
   <section id="baraa">
     <div class="wrap">
-      <div class="sec-head reveal"><div><h2 id="productsTitle"></h2><p class="sub" id="count"></p></div></div>
+      <div class="sec-head reveal"><div><h2 id="productsTitle"></h2><p class="sub" id="count" aria-live="polite"></p></div>
+        <button class="find" id="findBtn" type="button" aria-haspopup="dialog" aria-controls="menu"><svg aria-hidden="true"><use href="#i-search"/></svg><span id="findText"></span></button></div>
       <div class="filters reveal">
+        <div class="picked" id="picked" hidden></div>
         <div class="chips" id="brandChips" role="group" aria-label="Брэнд"></div>
         <div class="chips" id="catChips" role="group" aria-label="Ангилал"></div>
         <label class="instock"><input type="checkbox" id="onlyStock"> <span id="onlyStockText"></span></label>
@@ -423,12 +501,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <footer><div class="wrap"><span id="foot"></span><span id="footPhone"></span><span id="footNote"></span></div></footer>
 <div class="callbar"><a class="btn btn-hot" id="callBar"><span aria-hidden="true">📞</span><span id="callBarText"></span><span id="phoneBar"></span></a></div>
 
+<!-- Хажуугийн цэс (12-12): хайлт, ангилал, брэнд-загвар. Доторхыг drawMenu() барааны жагсаалтаас угсарна — эзэн бараа нэмэхэд өөрөө шинэчлэгдэнэ -->
+<dialog class="menu" id="menu" aria-labelledby="menuTitle">
+  <div class="menu-in">
+    <div class="menu-head"><h2 id="menuTitle"></h2><button class="menu-x" id="menuX" type="button" aria-label="Хаах"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <form class="menu-find" id="menuForm" role="search" aria-label="Хайлт"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="menuQ" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="60"></form>
+    <div class="menu-body" id="menuBody"><div id="menuList"></div><div id="menuHits" hidden><p class="msub" id="menuCount" aria-live="polite"></p><div id="menuHitList"></div></div></div>
+    <div class="menu-foot">
+      <div class="mlinks"><a href="#stepsSec" id="mSteps"><svg aria-hidden="true"><use href="#i-steps"/></svg><span id="mStepsT"></span></a><a href="#yagaad" id="mWhy"><svg aria-hidden="true"><use href="#i-shield"/></svg><span id="mWhyT"></span></a><a href="#hayag"><svg aria-hidden="true"><use href="#i-pin"/></svg><span id="mVisitT"></span></a></div>
+      <div class="mbtns"><button class="btn btn-ghost" id="mAll" type="button"></button><button class="btn btn-hot" id="mStock" type="button"></button></div>
+    </div>
+  </div>
+</dialog>
+
 <!-- Барааны дүрс (зураг ирэх хүртэл): шугаман SVG, дулааны өнгөтэй -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs><linearGradient id="gLine" x1="0" x2="1"><stop offset="0" stop-color="#ff4f8b"/><stop offset=".55" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ffc947"/></linearGradient></defs>
   <symbol id="i-riflescope" viewBox="0 0 240 120"><g fill="#1c1530" stroke="url(#gLine)" stroke-width="3.5" stroke-linejoin="round"><path d="M14 36 L58 48 L180 50 L210 42 L228 42 L228 78 L210 78 L180 70 L58 72 L14 84 Z"/><rect x="104" y="26" width="26" height="22" rx="4"/><rect x="112" y="72" width="12" height="12" rx="3"/><path d="M14 36 V84" stroke-width="5"/></g><path d="M60 60 H176" stroke="#ffc947" stroke-width="1.5" opacity=".5"/></symbol>
   <symbol id="i-monocular" viewBox="0 0 240 120"><g fill="#1c1530" stroke="url(#gLine)" stroke-width="3.5" stroke-linejoin="round"><rect x="52" y="34" width="124" height="54" rx="16"/><circle cx="50" cy="61" r="30"/><circle cx="50" cy="61" r="18" fill="#2a1650"/><path d="M176 46 H206 Q218 46 218 58 V64 Q218 76 206 76 H176"/><rect x="96" y="24" width="14" height="10" rx="3"/><rect x="118" y="24" width="14" height="10" rx="3"/></g></symbol>
   <symbol id="i-binocular" viewBox="0 0 240 120"><g fill="#1c1530" stroke="url(#gLine)" stroke-width="3.5" stroke-linejoin="round"><rect x="40" y="26" width="64" height="74" rx="18"/><rect x="136" y="26" width="64" height="74" rx="18"/><rect x="104" y="44" width="32" height="22" rx="6"/><circle cx="72" cy="78" r="15" fill="#2a1650"/><circle cx="168" cy="78" r="15" fill="#2a1650"/><rect x="112" y="30" width="16" height="12" rx="3"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></g></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21.5s7-6.2 7-11.8a7 7 0 0 0-14 0c0 5.6 7 11.8 7 11.8Z"/><circle cx="12" cy="9.7" r="2.6"/></g></symbol>
+  <symbol id="i-steps" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="m3.5 6.5 1.3 1.3 2.4-2.6M3.5 12l1.3 1.3 2.4-2.6M3.5 17.5l1.3 1.3 2.4-2.6"/></g></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10v-6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></g></symbol>
   <symbol id="i-spotting" viewBox="0 0 240 120"><g fill="#1c1530" stroke="url(#gLine)" stroke-width="3.5" stroke-linejoin="round"><path d="M20 36 L60 44 L170 46 L170 74 L60 76 L20 84 Z"/><path d="M170 50 L196 34 L212 46 L184 66 Z"/><path d="M110 76 L96 112 M120 76 L120 114 M130 76 L144 112" fill="none"/></g></symbol>
 </svg>
@@ -439,6 +535,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   let tel = '', phone = ''; // дугаарыг applyShop() тохируулна (CONFIG эсвэл админ)
   let shop = C.shop, ready = false; // дэлгүүрийн одоогийн мэдээлэл; ready — бараа ачаалагдсан эсэх
   let ALL = [], brand = '', cat = ''; // бараа ба сонгосон шүүлтүүр ('' — бүгд)
+  let model = '', q = ''; // цэснээс сонгосон загвар (THERMION 3), хайлтын үг
+  const menu = $('menu'), menuQ = $('menuQ'), isOpen = () => menu.hasAttribute('open');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;      // хөдөлгөөн багасгасан хэрэглэгч
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;    // хулганатай төхөөрөмж
@@ -487,7 +585,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     fill('steps', C.steps.map((x, i) => `<div class="step reveal" style="--d:${i * 90}ms"><span class="dot">${i + 1}</span>${item(x.title, x.text)}</div>`).join(''));
     $('steps').style.setProperty('--n', n === 4 ? 2 : Math.min(n, 3) || 1); $('stepsSec').hidden = !n;
     set('footNote', U.countNote);
-    applyShop(shop); applyBrands(C.brands); if (ready) render();
+    set('menuTitle', U.menuTitle); set('menuBtnText', U.menuTitle); set('findText', U.menuSearch); set('mAll', U.menuAll); set('mStock', U.onlyStock);
+    set('mStepsT', U.stepsTitle); set('mWhyT', U.whyTitle); set('mVisitT', U.address);
+    $('menuBtn').setAttribute('aria-label', U.menuTitle); menuQ.placeholder = U.menuSearch; menuQ.setAttribute('aria-label', U.menuSearch);
+    applyShop(shop); applyBrands(C.brands);
+    $('mSteps').hidden = $('stepsSec').hidden; $('mWhy').hidden = $('yagaad').hidden; // хоосолсон хэсэг рүү цэснээс очихгүй
+    if (ready) render();
   }
   // ---- Дэлгүүрийн мэдээлэл: эхлээд CONFIG, админ тохируулсан бол Supabase-аас дахин (applyData) ----
   const normPhone = s => { let d = String(s || '').replace(/\D/g, ''); if (d.length === 11 && d.startsWith('976')) d = d.slice(3); return d; };
@@ -584,17 +687,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     el.querySelectorAll('.chip').forEach((b, i) => b.onclick = () => { setter(i ? values[i - 1] : ''); render(); });
   }
   function render() {
-    chips($('brandChips'), [...new Set(ALL.map(p => p.brand).filter(Boolean))], brand, v => brand = v);
+    chips($('brandChips'), [...new Set(ALL.map(p => p.brand).filter(Boolean))], brand, v => { brand = v; model = ''; });
     chips($('catChips'), [...new Set(ALL.map(p => p.category).filter(Boolean))], cat, v => cat = v);
-    const only = $('onlyStock').checked;
-    const list = ALL.filter(p => (!brand || p.brand === brand) && (!cat || p.category === cat) && (!only || stockInfo(p.stock).has));
+    const only = $('onlyStock').checked, found = q ? hits(q) : ALL;
+    const list = ALL.filter(p => (!brand || p.brand === brand) && (!cat || p.category === cat) && (!model || modelOf(p) === model)
+      && (!only || stockInfo(p.stock).has) && found.includes(p));
+    // Цэснээс сонгосон загвар, хайлтын үг — × дарж арилгана
+    const tags = [model && [model, () => { model = ''; }], q && ['«' + q + '»', () => { q = ''; }]].filter(Boolean);
+    $('picked').hidden = !tags.length;
+    $('picked').innerHTML = tags.map(([s]) => `<button class="chip" type="button" aria-label="${esc(s)} — шүүлтүүрийг арилгах">${esc(s)}</button>`).join('');
+    $('picked').querySelectorAll('.chip').forEach((b, i) => b.onclick = () => { tags[i][1](); render(); });
     $('count').textContent = U.countUnit + ': ' + list.length;
     $('grid').innerHTML = list.length ? list.map((p, i) => {
       const st = stockInfo(p.stock), price = priceText(p), wty = warrantyOf(p);
       const art = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.brand + ' ' + p.name)}" loading="lazy" decoding="async">` : `<svg aria-hidden="true"><use href="#i-${esc(p.icon || iconFor(p.category))}"/></svg>`;
       const det = Array.isArray(p.details) ? p.details : [];
       const more = det.length ? `<details class="more"><summary>${esc(U.more)}</summary><dl>${det.map(([k, v]) => k && v ? `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>` : `<dt class="one">${esc(k || v)}</dt>`).join('')}</dl>${U.specSource ? `<p class="src">${esc(U.specSource)}</p>` : ''}</details>` : '';
-      return `<article class="card reveal${st.cls === 'no' ? ' out' : ''}" style="--d:${(i % 3) * 80}ms">
+      return `<article class="card reveal${st.cls === 'no' ? ' out' : ''}" style="--d:${(i % 3) * 80}ms" data-i="${ALL.indexOf(p)}">
         <div class="art${p.image ? ' photo' : ''}${/^https?:/i.test(p.image) ? ' up' : ''}">${art}<span class="tag">${esc(p.brand)}</span></div>
         <div class="body"><p class="cat">${esc(p.category)}</p><h3>${esc(p.name)}</h3>
           <ul class="specs">${p.specs.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
@@ -603,10 +712,97 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
           <div class="meta"><span class="price${price ? '' : ' ask'}">${price || esc(U.askPrice)}</span><span class="stock ${st.cls}">${esc(st.text)}</span></div>
           <a class="btn ${st.cls === 'no' ? 'btn-ghost' : 'btn-hot'}" href="${tel}"><span aria-hidden="true">📞</span>${esc(st.cls === 'no' ? U.askBack : U.order)}</a></div>
       </article>`;
-    }).join('') : `<p class="empty">${esc(U.empty)}</p>`;
+    }).join('') : `<p class="empty">${esc(U.empty)}<br><button class="btn btn-ghost" type="button" id="showAll">${esc(U.menuAll)}</button></p>`;
+    if ($('showAll')) $('showAll').onclick = () => pick({});
     reveal($('grid'));
+    if (isOpen()) { drawMenu(); drawHits(); } // цэс нээлттэй байхад өгөгдөл ирвэл
   }
   $('onlyStock').onchange = render;
+
+  // ---- Хажуугийн цэс: хайлт, ангилал, брэнд-загвар. Бүгд эзний барааны жагсаалтаас — шинэ бараа, ангилал өөрөө нэмэгдэнэ ----
+  // Загвар: нэрийн эхний үг, брэндийн нэрийг алгасна («GPO CENTURI 3-18x44i» → CENTURI, «Thermion 3 LRF XT60» → THERMION 3)
+  function modelOf(p) {
+    const w = String(p.name || '').replace(/[™®]/g, '').toUpperCase().split(/\s+/).filter(Boolean), b = String(p.brand || '').toUpperCase().split(/[^A-ZА-ЯЁӨҮ0-9]+/);
+    while (w.length > 1 && b.includes(w[0])) w.shift();
+    return w.slice(0, /^\d$/.test(w[1] || '') ? 2 : 1).join(' ');
+  }
+  // Хайлт: кирилл ↔ латин, ө/ү ↔ о/у, давхар үсгийг ялгахгүй — «пульсар» = Pulsar, «dulaanii» = дулааны, «3-18х50» = 3-18x50
+  const ABC = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'j', з: 'z', и: 'i', й: 'i', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', ө: 'o', п: 'p', р: 'r', с: 's',
+    т: 't', у: 'u', ү: 'u', ф: 'f', х: 'h', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sh', ъ: '', ы: 'i', ь: '', э: 'e', ю: 'yu', я: 'ya' };
+  const fold = s => String(s || '').toLowerCase().replace(/(\d)\s*[xх×*]\s*(?=\d)/g, '$1x').replace(/[а-яёөү]/g, c => ABC[c] ?? '')
+    .replace(/th|kh|ph|c(?!h)/g, m => ({ th: 't', kh: 'h', ph: 'f' })[m] || 'k').replace(/[^a-z0-9.]+|\.(?!\d)/g, ' ').replace(/([a-z])\1+/g, '$1').trim();
+  // Өөр үгээр хайсан ч олдоно: нэр, ангилалд нь тохирох түлхүүр үг байвал нэмэлт үгсээр ч олдоно («тепловизор» → дулааны дуран)
+  const ALSO = [[/дулаан|thermal|теплов/i, 'дулаан мэдрэгчтэй тепловизор теплак thermal шөнийн шөнө night'], [/хос|бинокл|binocular/i, 'хос бинокль binocular'],
+    [/монокул|monocular|нэг нүд/i, 'нэг нүдний монокуляр monocular'], [/бууны|буун|rifle/i, 'бууны буун прицел riflescope'],
+    [/ажиглалт|spotting/i, 'ажиглалтын spotting'], [/зай хэмж|lrf|range/i, 'зай хэмжигч лазер дальномер rangefinder']];
+  const hayOf = p => p.hay || (p.hay = (t => [t, t + ' ' + fold((p.specs || []).join(' '))])(
+    fold([p.brand, p.name, p.category, modelOf(p), ...ALSO.filter(a => a[0].test(p.name + ' ' + p.category)).map(a => a[1])].join(' '))));
+  // Эхлээд нэр, брэнд, ангилалд таарсан, дараа нь зөвхөн үзүүлэлтэд таарсан бараа
+  function hits(s) {
+    const w = fold(s).split(' ').filter(Boolean), by = i => ALL.filter(p => w.every(x => hayOf(p)[i].includes(x)));
+    if (!w.length) return [];
+    const top = by(0); return top.concat(by(1).filter(p => !top.includes(p)));
+  }
+  const groups = key => { const m = new Map(); for (const p of ALL) { const k = key(p); if (k) m.set(k, [...(m.get(k) || []), p]); } return m; };
+  const pic = p => p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" decoding="async">` : `<svg aria-hidden="true"><use href="#i-${esc(p.icon || iconFor(p.category))}"/></svg>`;
+  function row(p) {
+    const st = stockInfo(p.stock), price = priceText(p);
+    return `<button class="mrow" type="button" data-p="${ALL.indexOf(p)}"><span class="pic">${pic(p)}</span><span><b>${esc(p.name)}</b>`
+      + `<small>${price ? `<span>${esc(price)}</span>` : ''}<em class="${st.cls}">${esc(st.text)}</em></small></span></button>`;
+  }
+  const chip = (d, label, n) => `<button class="mchip" type="button" ${d}>${esc(label)}<i>${n}</i></button>`;
+  function drawMenu() {
+    $('mStock').hidden = !ALL.some(p => stockInfo(p.stock).has);
+    if (!ALL.length) return fill('menuList', `<p class="mnone">${ready ? esc(U.empty) : 'Ачаалж байна…'}</p>`);
+    fill('menuList', [...groups(p => p.category)].map(([c, l]) => `<details class="mcat"><summary><span>${esc(c)}</span><i>${l.length}</i></summary>`
+        + (l.length > 1 ? `<button class="mall" type="button" data-cat="${esc(c)}">${esc(U.menuAllIn)} (${l.length})</button>` : '') + l.map(row).join('') + '</details>').join('')
+      + `<h3 class="msub">${esc(U.menuBrands)}</h3>`
+      + [...groups(p => p.brand)].map(([b]) => `<div class="mbrand"><button type="button" data-brand="${esc(b)}"><b>${esc(b)}</b><span>${esc(U.menuModels)}</span></button>`
+        + `<div class="mchips">${[...groups(p => p.brand === b && modelOf(p))].map(([m, l]) => chip(`data-brand="${esc(b)}" data-model="${esc(m)}"`, m, l.length)).join('')}</div></div>`).join(''));
+  }
+  function drawHits() {
+    const s = menuQ.value.trim(), w = fold(s).split(' ').filter(Boolean), on = w.length > 0;
+    menu.classList.toggle('finding', on); $('menuList').hidden = on; $('menuHits').hidden = !on;
+    if (!on) return;
+    const list = hits(s), has = t => w.every(x => fold(t).includes(x));
+    const tags = [...groups(p => p.category)].filter(([c]) => has(c)).map(([c, l]) => chip(`data-cat="${esc(c)}"`, c, l.length))
+      .concat([...groups(p => p.brand)].filter(([b]) => has(b)).map(([b, l]) => chip(`data-brand="${esc(b)}"`, b, l.length)));
+    $('menuCount').textContent = U.countUnit + ': ' + list.length;
+    fill('menuHitList', (tags.length ? `<div class="mchips">${tags.join('')}</div>` : '') + (list.length ? list.map(row).join('')
+      : `<p class="mnone">${esc(U.menuNone)}</p><a class="btn btn-hot" href="${tel}"><span aria-hidden="true">📞</span>${esc(U.callShort)} · ${esc(phone)}</a>`));
+  }
+  const unlock = () => { document.documentElement.classList.remove('menu-open'); menu.style.height = ''; };
+  function openMenu(find) {
+    menuQ.value = ''; drawMenu(); drawHits();
+    if (menu.showModal) menu.showModal(); else menu.setAttribute('open', ''); // хуучин хөтөч: <dialog>-гүй
+    document.documentElement.classList.add('menu-open'); $('menuBody').scrollTop = 0;
+    if (find) menuQ.focus();
+  }
+  function closeMenu() { if (menu.close) menu.close(); else menu.removeAttribute('open'); unlock(); }
+  // Цэснээс сонгоход өмнөх шүүлтүүрийг арилгаж, шинээр шүүгээд барааны хэсэг (эсвэл тухайн бараа) руу очно
+  function pick(f, i) {
+    brand = f.brand || ''; cat = f.cat || ''; model = f.model || ''; q = f.q || ''; $('onlyStock').checked = !!f.only;
+    closeMenu(); render();
+    const card = i >= 0 ? $('grid').querySelector(`[data-i="${i}"]`) : null;
+    if (card) { card.classList.add('in', 'hit'); card.tabIndex = -1; card.focus({ preventScroll: true }); setTimeout(() => card.classList.remove('hit'), 2600); }
+    (card || $('baraa')).scrollIntoView();
+  }
+  $('menuBtn').onclick = () => openMenu(); $('findBtn').onclick = () => openMenu(true);
+  menu.addEventListener('close', unlock); // Esc, утасны «буцах» товч
+  menuQ.oninput = drawHits;
+  $('menuForm').onsubmit = e => { e.preventDefault(); const s = menuQ.value.trim(); if (hits(s).length) pick({ q: s }); };
+  menu.onclick = e => {
+    if (e.target === menu) return closeMenu(); // бараан дэвсгэр дээр дарвал
+    const b = e.target.closest('#menuX,#mAll,#mStock,a,[data-p],[data-cat],[data-brand]'), d = b ? b.dataset : {};
+    if (!b) return;
+    if (b.id === 'menuX') closeMenu();
+    else if (b.tagName === 'A') { if (!/^tel:/.test(b.getAttribute('href'))) closeMenu(); }
+    else if (d.p) pick({}, +d.p);
+    else pick({ cat: d.cat, brand: d.brand, model: d.model, only: b.id === 'mStock' });
+  };
+  // Утасны гар гарахад цэсийг харагдах хэсэгт багтаана (сүүлийн үр дүн гарын ард нуугдахгүй)
+  const vv = window.visualViewport;
+  if (vv) vv.addEventListener('resize', () => { menu.style.height = isOpen() && vv.scale < 1.01 && innerHeight - vv.height > 100 ? vv.height + 'px' : ''; });
 
   // ---- Карт: хулганы дор дулааны гэрэл, бага зэрэг хазайна ----
   if (!calm && fine) {
