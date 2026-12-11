@@ -92,8 +92,9 @@ small{margin-top:5px}
 .stepper button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--field);background:#fff;font:inherit;font-size:22px;font-weight:700;line-height:1;color:var(--navy);cursor:pointer}
 .stepper button:disabled{opacity:.35;cursor:default}
 .stepper output{min-width:74px;text-align:center;font-weight:800}
-.stepper .ok{color:var(--good)}.stepper .no{color:var(--bad)}.stepper .ask{color:var(--warn);font-size:14px}
+.stepper .ok{color:var(--good)}.stepper .no{color:var(--bad);font-size:14px;width:74px}.stepper .ask{color:var(--warn);font-size:14px}
 .acts{display:flex;align-items:center;gap:2px}
+@media (max-width:389px){.ctl{flex-wrap:wrap}.acts{margin-left:auto}} /* нарийн утсанд товчнууд хоёр мөр болно */
 .ic{width:38px;height:40px;border-radius:10px;border:0;background:transparent;font:inherit;font-size:18px;color:var(--muted);cursor:pointer}
 .ic:hover{background:#eef2f5;color:var(--navy)}
 .ic:disabled{opacity:.3;cursor:default;background:transparent}
@@ -308,7 +309,8 @@ legend{font-weight:600;font-size:15px;padding:0 4px}
       <datalist id="cats"></datalist>
       <fieldset>
         <legend>Үлдэгдэл</legend>
-        <label class="opt"><input type="radio" name="st" value="n"> Тоогоор: <input type="number" id="dpNum" min="0" step="1" inputmode="numeric" aria-label="Үлдэгдлийн тоо"> ш</label>
+        <label class="opt"><input type="radio" name="st" value="n"> Бэлэн: <input type="number" id="dpNum" min="0" step="1" inputmode="numeric" aria-label="Үлдэгдлийн тоо"> ш</label>
+        <label class="opt"><input type="radio" name="st" value="no"> Нөөц дууссан</label>
         <label class="opt"><input type="radio" name="st" value="order"> Захиалгаар</label>
         <label class="opt"><input type="radio" name="st" value="ask"> Утсаар лавлах</label>
       </fieldset>
@@ -546,9 +548,9 @@ legend{font-weight:600;font-size:15px;padding:0 4px}
   function summary() {
     const units = PRODUCTS.reduce((a, p) => a + (isNum(p.stock) ? +p.stock : 0), 0);
     const out = PRODUCTS.filter(p => isNum(p.stock) && +p.stock === 0).length, hid = PRODUCTS.filter(p => !p.visible).length;
-    $('pSum').textContent = PRODUCTS.length + ' бараа · агуулахад ' + units + ' ширхэг' + (out ? ' · дууссан ' + out : '') + (hid ? ' · нуусан ' + hid : '');
+    $('pSum').textContent = PRODUCTS.length + ' бараа · агуулахад ' + units + ' ширхэг' + (out ? ' · нөөц дууссан ' + out : '') + (hid ? ' · нуусан ' + hid : '');
   }
-  const stockOut = s => { const t = String(s ?? '').trim(); return isNum(t) ? +t + ' ш' : /захиал/i.test(t) ? 'Захиалгаар' : 'Утсаар'; };
+  const stockOut = s => { const t = String(s ?? '').trim(); return isNum(t) ? (+t > 0 ? +t + ' ш' : 'Нөөц дууссан') : /захиал/i.test(t) ? 'Захиалгаар' : 'Утсаар'; };
   const stockCls = s => isNum(s) ? (+s > 0 ? 'ok' : 'no') : 'ask';
   function renderProducts() {
     const names = [...new Set([...BRANDS.map(b => b.name), ...PRODUCTS.map(p => p.brand)].filter(Boolean))];
@@ -682,6 +684,8 @@ legend{font-weight:600;font-size:15px;padding:0 4px}
   const priceView = () => { $('dpPriceView').textContent = 'Сайтад: ' + (money($('dpPrice').value) || '«Үнийг утсаар лавлана»'); };
   $('dpPrice').addEventListener('input', priceView);
   $('dpNum').addEventListener('input', () => { document.querySelector('input[name="st"][value="n"]').checked = true; });
+  const numberMode = document.querySelector('input[name="st"][value="n"]'), fillStock = () => { if (!$('dpNum').value.trim()) $('dpNum').value = '1'; };
+  numberMode.addEventListener('change', fillStock); numberMode.addEventListener('click', fillStock);
   function openProduct(p) {
     editing = p; newImage = null; dropImage = false;
     $('dpTitle').textContent = p ? 'Бараа засах' : 'Шинэ бараа';
@@ -691,8 +695,8 @@ legend{font-weight:600;font-size:15px;padding:0 4px}
     $('cats').innerHTML = [...new Set(PRODUCTS.map(x => x.category).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join('');
     $('dpName').value = p ? p.name : ''; $('dpCat').value = p ? p.category : '';
     const st = p ? String(p.stock ?? '').trim() : '';
-    document.querySelector(`input[name="st"][value="${isNum(st) ? 'n' : /захиал/i.test(st) ? 'order' : 'ask'}"]`).checked = true;
-    $('dpNum').value = isNum(st) ? String(+st) : '';
+    document.querySelector(`input[name="st"][value="${isNum(st) ? (+st > 0 ? 'n' : 'no') : /захиал/i.test(st) ? 'order' : 'ask'}"]`).checked = true;
+    $('dpNum').value = isNum(st) && +st > 0 ? String(+st) : '';
     $('dpPrice').value = p ? digits(p.price) : ''; priceView();
     $('dpWty').value = p ? p.warranty || '' : '';
     setRows($('dpSpecs'), p ? p.specs.map(s => [s]) : [], 1);
@@ -726,7 +730,7 @@ legend{font-weight:600;font-size:15px;padding:0 4px}
       : !category ? 'Ангиллыг бичнэ үү (жишээ: Буун дуран).' : mode === 'n' && !/^\d+$/.test(num) ? 'Үлдэгдлийн тоог бичнэ үү (0 ба түүнээс дээш).' : '';
     if (bad) { $('dpErr').textContent = bad; return; }
     const row = { brand, name, category, price: digits($('dpPrice').value), warranty: $('dpWty').value.trim(), visible: $('dpVisible').checked,
-      stock: mode === 'n' ? String(+num) : mode === 'order' ? 'захиалгаар' : '',
+      stock: mode === 'n' ? String(+num) : mode === 'no' ? '0' : mode === 'order' ? 'захиалгаар' : '',
       specs: readRows('dpSpecs').map(r => r[0]).filter(Boolean), details: readDetails() };
     const p = editing, old = p && p.image;
     if (!p) row.sort = PRODUCTS.length ? Math.min(...PRODUCTS.map(x => x.sort)) - 10 : 10; // шинэ бараа хамгийн дээр
@@ -903,7 +907,8 @@ legend{font-weight:600;font-size:15px;padding:0 4px}
       { k: 'shop.name', l: 'Сайтын хамгийн доод мөрний нэр', d: 'Khangai Outdoor' }
     ] },
     { t: 'Товч, жижиг үгс', two: true, f: [
-      { k: 'ui.call', l: 'Захиалах том товч', d: 'Бидэнтэй холбогдох' },
+      { k: 'ui.call', l: 'Нүүрний том товч', d: 'Бидэнтэй холбогдох' },
+      { k: 'ui.order', l: 'Барааны захиалах товч', d: 'Захиалах' },
       { k: 'ui.callShort', l: 'Залгах богино товч', d: 'Залгах' },
       { k: 'ui.browse', l: 'Бараа руу очих товч', d: 'Бүтээгдэхүүн үзэх' },
       { k: 'ui.askBack', l: 'Дууссан барааны товч', d: 'Ирэх эсэхийг асуух' },
@@ -912,7 +917,7 @@ legend{font-weight:600;font-size:15px;padding:0 4px}
       { k: 'ui.all', l: 'Бүх барааг харуулах товч', d: 'Бүгд' },
       { k: 'ui.onlyStock', l: 'Байгаа барааг ялгах чагт', d: 'Бэлэн бүтээгдэхүүн' },
       { k: 'ui.stockYes', l: 'Үлдэгдэлтэй барааны тэмдэг', d: 'Бэлэн' },
-      { k: 'ui.stockNo', l: 'Дууссан барааны тэмдэг', d: 'Дууссан' },
+      { k: 'ui.stockNo', l: 'Дууссан барааны тэмдэг', d: 'Нөөц дууссан' },
       { k: 'ui.stockOrder', l: 'Захиалгаар ирэх барааны тэмдэг', d: 'Захиалгаар' },
       { k: 'ui.stockAsk', l: 'Үлдэгдэл бичээгүй барааны тэмдэг', d: 'Утсаар лавлах' },
       { k: 'ui.stockUnit', l: 'Үлдэгдлийн тооны ард (3 ш)', d: 'ш' },

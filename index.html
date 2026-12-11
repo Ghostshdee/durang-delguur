@@ -45,9 +45,9 @@ const CONFIG = {
     image: 'img/pulsar-thermion-3-1280x720.webp', // 12-11 хааны өгсөн зураг (нэрийн сүүлд өргөн×өндөр нь); эзэн админаас өөрийн зургаар сольж болно
   },
   ui: {
-    call: 'Бидэнтэй холбогдох', callShort: 'Залгах', browse: 'Бүтээгдэхүүн үзэх', askBack: 'Ирэх эсэхийг асуух',
+    call: 'Бидэнтэй холбогдох', order: 'Захиалах', callShort: 'Залгах', browse: 'Бүтээгдэхүүн үзэх', askBack: 'Ирэх эсэхийг асуух',
     productsTitle: 'Бүтээгдэхүүн', onlyStock: 'Бэлэн бүтээгдэхүүн', all: 'Бүгд', empty: 'Энэ шүүлтүүрт бараа алга.',
-    countUnit: 'Нийт бүтээгдэхүүн', stockYes: 'Бэлэн', stockUnit: 'ш', stockNo: 'Дууссан', stockOrder: 'Захиалгаар', stockAsk: 'Утсаар лавлах',
+    countUnit: 'Нийт бүтээгдэхүүн', stockYes: 'Бэлэн', stockUnit: 'ш', stockNo: 'Нөөц дууссан', stockOrder: 'Захиалгаар', stockAsk: 'Утсаар лавлах',
     askPrice: 'Үнийг утсаар лавлана', whyTitle: 'Биднийг сонгох шалтгаан', stepsTitle: 'Захиалга өгөх заавар',
     warranty: 'Баталгаа', warrantyTitle: 'Баталгаат хугацаа',
     more: 'Дэлгэрэнгүй үзүүлэлт', specSource: 'Үзүүлэлтийг үйлдвэрлэгчийн албан ёсны сайтаас авав.',
@@ -601,7 +601,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
           ${wty ? `<p class="wty">${shield}${esc(wtyLabel(wty))}<b>${esc(wty)}</b></p>` : ''}
           ${more}
           <div class="meta"><span class="price${price ? '' : ' ask'}">${price || esc(U.askPrice)}</span><span class="stock ${st.cls}">${esc(st.text)}</span></div>
-          <a class="btn ${st.cls === 'no' ? 'btn-ghost' : 'btn-hot'}" href="${tel}"><span aria-hidden="true">📞</span>${esc(st.cls === 'no' ? U.askBack : U.call)}</a></div>
+          <a class="btn ${st.cls === 'no' ? 'btn-ghost' : 'btn-hot'}" href="${tel}"><span aria-hidden="true">📞</span>${esc(st.cls === 'no' ? U.askBack : U.order)}</a></div>
       </article>`;
     }).join('') : `<p class="empty">${esc(U.empty)}</p>`;
     reveal($('grid'));
