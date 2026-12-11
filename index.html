@@ -42,7 +42,7 @@ const CONFIG = {
     eyebrow: 'Pulsar · GPO',
     title: 'Хязгаараас цааш хар', // сүүлийн 2 үг тод өнгөөр гэрэлтэнэ
     text: 'Дэлхийн шилдэг оптик технологи, байгаль ажиглалт, аяллын тоног төхөөрөмжийг нэг дороос.',
-    image: '', // хоосон бол дурангийн хөдөлгөөнт дүрс; эзэн админаас өөрийн зургийг тавьж болно
+    image: 'img/pulsar-thermion-3-1280x720.webp', // 12-11 хааны өгсөн зураг (нэрийн сүүлд өргөн×өндөр нь); эзэн админаас өөрийн зургаар сольж болно
   },
   ui: {
     call: 'Залгаж захиалах', callShort: 'Залгах', browse: 'Бараа үзэх', askBack: 'Ирэх эсэхийг асуух',
@@ -56,6 +56,7 @@ const CONFIG = {
     countNote: 'Сайтыг хэдэн хүн үзснийг нэргүйгээр тоолдог — нэр, утас хадгалдаггүй.',
     demoNote: 'Жишээ хувилбар — нэр, бараа, үнэ, үлдэгдэл, хаягийг дэлгүүрийн бодит мэдээллээр солино.',
   },
+  heroAlt: 'Pulsar Thermion 3 тепловизор буун дуран', // нүүр зургийн тайлбар (харааны бэрхшээлтэй хүн, Google-д) — өөрийн зураг тавибал гарчиг орно
   // warranty — дэлгүүрийн мэдээллээр (2026-12-02). Бараа бүрийн картад ба «Яагаад бид»-ийн эхэнд гарна.
   brands: [
     { name: 'GPO', note: 'Албан ёсны борлуулагч', warranty: '10 жил' },
@@ -161,7 +162,8 @@ h1 .glow{background:var(--heat-ink);background-size:200% 100%;-webkit-background
 .lead,.why p,.step p,#visitNote,#delivery{white-space:pre-line} /* админд Enter дарсан газар сайтад ч шинэ мөр */
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .scope{width:100%;max-width:460px;justify-self:center;filter:drop-shadow(0 24px 40px rgba(26,36,44,.25));touch-action:pan-y}
-.hero-img{display:block;justify-self:center;width:min(100%,calc(480px*var(--r,1)));height:auto;border-radius:20px} /* эзний өөрийн зураг (дурангийн дүрсний оронд): өндөр нь 480px-ээс хэтрэхгүй, --r — өргөн/өндөр */
+.hero-img{display:block;justify-self:center;width:min(100%,calc(480px*var(--r,1)));height:auto;border-radius:20px;background:var(--bg2)} /* нүүр зураг: өндөр нь 480px-ээс хэтрэхгүй, --r — өргөн/өндөр */
+@media (min-width:900px){.hero.wide{overflow:hidden}.wide .hero-grid{grid-template-columns:1fr 1.2fr}.wide .hero-img{justify-self:start;width:calc(100% + max(20px,(100vw - 1120px)/2));max-height:600px;object-fit:cover;border-radius:24px 0 0 24px}} /* хэвтээ зураг: цонхны баруун захад тултал том */
 .scene{transition:transform .45s var(--ease)}
 .scope:not(.aim) .scene{animation:sway 9s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:translate(0,0)}50%{transform:translate(9px,-4px)}}
@@ -270,8 +272,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease var(--d,0ms),transform .6s var(--ease) var(--d,0ms)}
 .reveal.in{opacity:1;transform:none}
 @media (min-width:900px){.chips{flex-wrap:wrap}.callbar{display:none}body{padding-bottom:0}.bar{height:76px}.logo img{height:62px}section[id]{scroll-margin-top:84px}}
-@media (max-width:899px){.hero-grid{grid-template-columns:1fr}.scope{max-width:340px;order:-1;margin-bottom:-6px}.hero-img{order:-1;width:min(100%,calc(46vh*var(--r,1)))}.grid{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:repeat(2,1fr)}.visit{grid-template-columns:1fr}nav{display:none}.bar .btn{margin-left:auto}}
-@media (max-width:599px){.wrap{padding:0 16px}.hero{padding:28px 0 24px}.grid,.steps{grid-template-columns:1fr}.why{grid-template-columns:1fr}.wty-list{margin-left:0;flex-basis:100%}.lead{font-size:17px}section{padding:48px 0}.bar .btn span.num{display:none}}
+@media (max-width:899px){.hero-grid{grid-template-columns:1fr}.scope{max-width:340px;order:-1;margin-bottom:-6px}.hero-img{order:-1;width:min(100%,calc(46vh*var(--r,1)))}.wide .hero-img{width:calc(100% + 40px);margin:-56px -20px -30px;max-height:56vh;object-fit:cover;border-radius:0;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)} /* хэвтээ зураг утсанд дэлгэцийн бүтэн өргөнөөр, доод зах нь дэвсгэртэй уусна */
+ .grid{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:repeat(2,1fr)}.visit{grid-template-columns:1fr}nav{display:none}.bar .btn{margin-left:auto}}
+@media (max-width:599px){.wrap{padding:0 16px}.hero{padding:28px 0 24px}.wide .hero-img{width:calc(100% + 32px);margin:-28px -16px -30px}.grid,.steps{grid-template-columns:1fr}.why{grid-template-columns:1fr}.wty-list{margin-left:0;flex-basis:100%}.lead{font-size:17px}section{padding:48px 0}.bar .btn span.num{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 /* ===== Өнгөний сонголт (админаас): a — дээрх «Цасан камуфляж», b — «Khangai» (логоны хар хөх + улбар шар), c — «Шөнө» (бараан) =====
    Цагаан дээр улбар шар бичвэр/товчинд бараан хувилбар (#b54300 / #c24800) — WCAG AA ≥ 4.5:1. Шөнөд товчны бичвэр хар хөх (5.0:1+). */
@@ -323,7 +326,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </header>
 
 <main id="top">
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow reveal" id="eyebrow"></span>
@@ -375,7 +378,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
         </g>
         <circle cx="200" cy="200" r="3.2" fill="#ff4f8b"><animate attributeName="opacity" values="1;.35;1" dur="2.4s" repeatCount="indefinite"/></circle>
       </svg>
-      <img class="hero-img" id="heroImg" alt="" decoding="async" hidden>
+      <img class="hero-img" id="heroImg" alt="" decoding="async" fetchpriority="high" hidden>
     </div>
   </section>
 
@@ -448,17 +451,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   if (C.shop.logo) document.querySelector('.logo').innerHTML = `<img src="${esc(C.shop.logo)}" alt="${esc(C.shop.name)}" width="330" height="168">`; // эзний лого — нэр нь alt-д
   else set('shopName', C.shop.name);
   const BASE = JSON.parse(JSON.stringify({ hero: C.hero, ui: C.ui, name: C.shop.name, delivery: C.delivery, why: C.why, steps: C.steps }));
-  // Нүүр зураг: эзэн оруулсан бол түүнийг, эс бөгөөс (эсвэл ачаалагдахгүй бол) дурангийн дүрсийг харуулна
-  let brokenPic = '';
+  // Нүүр зураг: эзэн админаас тавьсан бол түүнийг, эс бөгөөс CONFIG-ийнхийг; аль нь ч ачаалагдахгүй бол дурангийн дүрсийг харуулна
+  const brokenPics = [];
   function showHero() {
-    const pic = /^https?:\/\//i.test(C.hero.image) && C.hero.image !== brokenPic ? C.hero.image : '', img = $('heroImg');
-    img.hidden = !pic; $('scope').toggleAttribute('hidden', !!pic); img.alt = C.hero.title;
+    const own = BASE.hero.image, pic = [C.hero.image, own].find(u => /^(https?:\/\/|img\/)/i.test(u) && !brokenPics.includes(u)) || '', img = $('heroImg');
+    img.hidden = !pic; $('scope').toggleAttribute('hidden', !!pic); img.alt = pic === own ? C.heroAlt : C.hero.title;
+    const size = pic.match(/-(\d+)x(\d+)\.\w+$/), r = size ? size[1] / size[2] : 1;
+    $('hero').classList.toggle('wide', r >= 1.4);
     if (!pic || img.getAttribute('src') === pic) return;
-    const size = pic.match(/-(\d+)x(\d+)\.\w+$/);
-    if (size) { img.width = size[1]; img.height = size[2]; img.style.setProperty('--r', size[1] / size[2]); }
+    if (size) { img.width = size[1]; img.height = size[2]; img.style.setProperty('--r', r); }
     img.src = pic;
   }
-  $('heroImg').onerror = () => { brokenPic = C.hero.image; showHero(); };
+  $('heroImg').onerror = () => { brokenPics.push($('heroImg').getAttribute('src')); showHero(); };
   function applyTexts(t) {
     t = t && typeof t === 'object' ? t : {};
     const str = (k, d) => typeof t[k] === 'string' ? t[k] : d;

@@ -869,7 +869,7 @@ legend{font-weight:600;font-size:15px;padding:0 4px}
       { k: 'hero.title', l: 'Том гарчиг', d: 'Хязгаараас цааш хар', h: 'Сүүлийн 2 үг нь тод өнгөөр гарна.' },
       { k: 'hero.text', l: 'Гарчгийн доорх өгүүлбэр', d: 'Дэлхийн шилдэг оптик технологи, байгаль ажиглалт, аяллын тоног төхөөрөмжийг нэг дороос.', big: true, opt: true },
       { k: 'hero.eyebrow', l: 'Гарчгийн дээрх жижиг бичиг', d: 'Pulsar · GPO', opt: true },
-      { k: 'hero.image', l: 'Нүүр зураг', d: '', img: true, h: 'Дурангийн хөдөлгөөнт дүрсний оронд өөрийн зургаа тавьж болно. Автоматаар жижигрүүлнэ.' }
+      { k: 'hero.image', l: 'Нүүр зураг', d: 'img/pulsar-thermion-3-1280x720.webp', img: true, h: 'Өөрийн зургаа сонговол энэ зургийн оронд гарна. Хэвтээ зураг хамгийн гоё харагдана. Автоматаар жижигрүүлнэ.' }
     ] },
     { t: 'Бараа', n: 'Барааны нэр, үнэ, үзүүлэлтийг «Бараа» хэсэгт засна.', f: [
       { k: 'ui.productsTitle', l: 'Хэсгийн гарчиг', d: 'Бараа', h: 'Дээд цэсэнд ч гарна.' },
@@ -924,13 +924,14 @@ legend{font-weight:600;font-size:15px;padding:0 4px}
     ] }
   ];
   const FIELDS = TEXTS.flatMap(g => g.f), fieldEl = f => $('fTexts').querySelector(`[data-k="${f.k}"]`);
-  let heroUrl = '', heroBlob = null, heroPreview = ''; // нүүр зураг: хадгалсан холбоос, шинээр сонгосон зураг ба түүний харагдац
+  const HERO = FIELDS.find(f => f.img);
+  let heroUrl = HERO.d, heroBlob = null, heroPreview = ''; // нүүр зураг: хадгалсан холбоос, шинээр сонгосон зураг ба түүний харагдац
   let savedTexts = {};                                 // сүүлд хадгалсан байдал — өөрчлөлт байгаа эсэхийг үүнтэй тулгана
   function fieldHtml(f) {
     const hint = f.h || (f.opt ? 'Хоосон орхивол сайтад гарахгүй.' : ''), small = hint ? `<small>${esc(hint)}</small>` : '';
     if (f.list) return `<div class="multi"><span class="lbl">${esc(f.l)}</span><div data-k="${f.k}"></div><button class="btn sm" type="button" data-add="${f.k}">+ Нэмэх</button></div>`;
     if (f.img) return `<div class="imgbox"><span class="lbl">${esc(f.l)}</span><div class="preview" id="txPreview" data-k="${f.k}"></div><div class="row">
-      <label class="btn file">Зураг сонгох<input class="vh" type="file" id="txFile" accept="image/*"></label><button class="btn" type="button" id="txNoImg">Зургийг хасах</button></div>${small}</div>`;
+      <label class="btn file">Зураг сонгох<input class="vh" type="file" id="txFile" accept="image/*"></label><button class="btn" type="button" id="txNoImg">Анхны зургийг буцаах</button></div>${small}</div>`;
     const at = `data-k="${f.k}" maxlength="${f.big ? 800 : 120}"` + (f.opt ? '' : ` placeholder="${esc(f.d)}"`);
     return `<label>${esc(f.l)}${f.big ? `<textarea ${at} rows="3"></textarea>` : `<input ${at}>`}${small}</label>`;
   }
@@ -939,7 +940,8 @@ legend{font-weight:600;font-size:15px;padding:0 4px}
   function setHero(url, blob) {
     if (heroPreview) URL.revokeObjectURL(heroPreview);
     heroUrl = url; heroBlob = blob; heroPreview = blob ? URL.createObjectURL(blob) : '';
-    preview(heroPreview || url, 'Одоо дурангийн хөдөлгөөнт дүрс харагдаж байна', blob && blob.size, 'txPreview', 'txNoImg', 'Нүүр зураг');
+    preview(heroPreview || imgUrl(url), '', blob && blob.size, 'txPreview', 'txNoImg', 'Нүүр зураг');
+    if (!blob && url === HERO.d) $('txNoImg').hidden = true; // анхны зураг байхад буцаах зүйлгүй
   }
   function addItem(box, x = {}) {
     const div = document.createElement('div'); div.className = 'lrow';
@@ -996,11 +998,11 @@ legend{font-weight:600;font-size:15px;padding:0 4px}
   $('txFile').addEventListener('change', async () => {
     const file = $('txFile').files[0]; $('txFile').value = ''; if (!file) return;
     preview('', 'Зургийг бэлдэж байна…', 0, 'txPreview', 'txNoImg');
-    try { setHero(heroUrl, await shrink(file, 1000, 1000, 120 * 1024)); }
+    try { setHero(heroUrl, await shrink(file, 1280, 1280, 120 * 1024)); }
     catch (err) { console.warn(err); setHero(heroUrl, heroBlob); toast(err.message === 'big' ? 'Зураг хэт том байна — өөр зураг сонгоно уу.' : 'Энэ зургийг уншиж чадсангүй. JPG эсвэл PNG зураг сонгоно уу.', true); }
     paintSave();
   });
-  $('txNoImg').addEventListener('click', () => { setHero('', null); paintSave(); });
+  $('txNoImg').addEventListener('click', () => { setHero(HERO.d, null); paintSave(); });
   $('fTexts').addEventListener('submit', async e => {
     e.preventDefault();
     const changed = changedTexts(), now = snapshot(), blob = heroBlob; if (!changed.length) return;
